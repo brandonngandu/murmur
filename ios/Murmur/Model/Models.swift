@@ -167,7 +167,7 @@ enum Media {
     static func image(_ name: String?) -> UIImage? {
         guard let name else { return nil }
         if let img = cache.object(forKey: name as NSString) { return img }
-        guard let img = UIImage(contentsOfFile: url(name).path()) else { return nil }
+        guard let img = UIImage(contentsOfFile: url(name).path(percentEncoded: false)) else { return nil }
         let prepared = img.preparingForDisplay() ?? img
         cache.setObject(prepared, forKey: name as NSString)
         return prepared

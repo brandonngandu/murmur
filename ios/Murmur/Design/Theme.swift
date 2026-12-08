@@ -10,7 +10,8 @@ import UIKit
 // • Motion: one spring for everything that moves, so the whole app breathes at the same rate.
 
 extension Color {
-    static let ember = Color.accentColor
+    /// Set explicitly: Color.accentColor resolves to the current tint, which would make `.tint(.ember)` circular.
+    static let ember = dynamic(light: 0xFF5B14, dark: 0xFF6B2E)
     static let emberDeep = Color(red: 0.96, green: 0.27, blue: 0.04)
     static let emberLight = Color(red: 1.0, green: 0.52, blue: 0.24)
 
