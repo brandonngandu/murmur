@@ -32,8 +32,8 @@ enum DemoData {
 
         let img = Item(kind: .image)
         img.title = "Morning light"
-        if let (file, aspect) = gradientImage([UIColor(red: 1, green: 0.62, blue: 0.35, alpha: 1), UIColor(red: 0.98, green: 0.36, blue: 0.42, alpha: 1), UIColor(red: 0.45, green: 0.3, blue: 0.75, alpha: 1)], size: CGSize(width: 900, height: 1200)) {
-            img.imageFile = file; img.imageAspect = aspect
+        if let r = gradientImage([UIColor(red: 1, green: 0.62, blue: 0.35, alpha: 1), UIColor(red: 0.98, green: 0.36, blue: 0.42, alpha: 1), UIColor(red: 0.45, green: 0.3, blue: 0.75, alpha: 1)], size: CGSize(width: 900, height: 1200)) {
+            img.imageFile = r.0; img.imageAspect = r.1
         }
         img.colorNames = ["orange", "pink", "purple"]; img.colorHexes = ["FF9E59", "FA5C6B", "734DBF"]
         img.created = ago(20)
@@ -43,8 +43,8 @@ enum DemoData {
         link.title = "The quiet power of making things by hand"
         link.siteName = "youtube.com"
         link.sub = .video
-        if let (file, aspect) = gradientImage([UIColor(red: 0.12, green: 0.32, blue: 0.3, alpha: 1), UIColor(red: 0.42, green: 0.66, blue: 0.52, alpha: 1)], size: CGSize(width: 1280, height: 720)) {
-            link.imageFile = file; link.imageAspect = aspect
+        if let r = gradientImage([UIColor(red: 0.12, green: 0.32, blue: 0.3, alpha: 1), UIColor(red: 0.42, green: 0.66, blue: 0.52, alpha: 1)], size: CGSize(width: 1280, height: 720)) {
+            link.imageFile = r.0; link.imageAspect = r.1
         }
         link.created = ago(30)
 
@@ -64,8 +64,8 @@ enum DemoData {
         article.created = ago(80)
 
         let img2 = Item(kind: .image)
-        if let (file, aspect) = gradientImage([UIColor(red: 0.16, green: 0.45, blue: 0.85, alpha: 1), UIColor(red: 0.55, green: 0.85, blue: 0.95, alpha: 1)], size: CGSize(width: 1000, height: 1000)) {
-            img2.imageFile = file; img2.imageAspect = aspect
+        if let r = gradientImage([UIColor(red: 0.16, green: 0.45, blue: 0.85, alpha: 1), UIColor(red: 0.55, green: 0.85, blue: 0.95, alpha: 1)], size: CGSize(width: 1000, height: 1000)) {
+            img2.imageFile = r.0; img2.imageAspect = r.1
         }
         img2.colorNames = ["blue", "teal"]; img2.colorHexes = ["2973D9", "8CD9F2"]
         img2.created = ago(200)
