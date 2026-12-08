@@ -1,0 +1,242 @@
+import SwiftUI
+import SwiftData
+
+struct SpacesView: View {
+    @Query(sort: \Space.created) private var spaces: [Space]
+    @Query(sort: \Item.created, order: .reverse) private var items: [Item]
+    @State private var editing: Space?
+    @State private var creating = false
+    @Namespace private var zoom
+
+    private let columns = [GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16)]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text("Spaces fill themselves. Give one a search like #recipe or type:video, and matching cards gather there.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 20)
+
+                    LazyVGrid(columns: columns, spacing: 22) {
+                        ForEach(spaces) { space in
+                            NavigationLink(value: space) {
+                                SpaceTile(space: space, items: items.filter { space.contains($0) })
+                                    .matchedTransitionSource(id: space.id, in: zoom)
+                            }
+                            .buttonStyle(CardPressStyle())
+                            .contextMenu {
+                                Button("Edit", systemImage: "pencil") { editing = space }
+                            }
+                        }
+                        Button { creating = true } label: { NewSpaceTile() }
+                            .buttonStyle(CardPressStyle())
+                    }
+                    .padding(.horizontal, 16)
+                }
+                .padding(.bottom, 30)
+            }
+            .background(Color.canvas)
+            .navigationTitle("Spaces")
+            .navigationDestination(for: Space.self) { space in
+                SpaceDetail(space: space)
+                    .navigationTransition(.zoom(sourceID: space.id, in: zoom))
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("New Space", systemImage: "plus") { creating = true }
+                }
+            }
+            .sheet(isPresented: $creating) { SpaceEditor(space: nil) }
+            .sheet(item: $editing) { SpaceEditor(space: $0) }
+        }
+    }
+}
+
+struct SpaceTile: View {
+    let space: Space
+    let items: [Item]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            let shown = Array(items.prefix(4))
+            Grid(horizontalSpacing: 3, verticalSpacing: 3) {
+                GridRow { cell(shown, 0); cell(shown, 1) }
+                GridRow { cell(shown, 2); cell(shown, 3) }
+            }
+            .padding(3)
+            .aspectRatio(1, contentMode: .fit)
+            .background(Color.card)
+            .clipShape(.rect(cornerRadius: 22, style: .continuous))
+            .cardShadow()
+
+            HStack(spacing: 6) {
+                Image(systemName: space.symbol).foregroundStyle(Color.ember)
+                Text(space.name).font(.thought(.headline, weight: .semibold)).lineLimit(1)
+            }
+            Text("\(items.count) \(items.count == 1 ? "card" : "cards")\(space.query.isEmpty ? "" : " · Smart")")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private func cell(_ shown: [Item], _ i: Int) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        ZStack {
+            Color.secondary.opacity(0.08)
+            if i < shown.count {
+                let it = shown[i]
+                if it.imageFile != nil {
+                    StoredImage(name: it.imageFile, aspect: 1)
+                } else if it.kind == .voice {
+                    WaveformView(peaks: it.peaks, bars: 10).padding(10)
+                } else {
+                    Text(it.displayTitle)
+                        .font(.thought(.caption))
+                        .foregroundStyle(.primary)
+                        .padding(8)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                }
+            }
+        }
+        .clipShape(shape)
+    }
+}
+
+struct NewSpaceTile: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+                .foregroundStyle(.tertiary)
+                .aspectRatio(1, contentMode: .fit)
+                .overlay { Image(systemName: "plus").font(.system(size: 30, weight: .light)).foregroundStyle(.secondary) }
+            Text("New Space").font(.thought(.headline, weight: .semibold))
+            Text("Smart or hand-picked").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
+struct SpaceDetail: View {
+    let space: Space
+    @Query(sort: \Item.created, order: .reverse) private var items: [Item]
+    @Environment(AppModel.self) private var app
+    @State private var editing = false
+    @Namespace private var zoom
+
+    var body: some View {
+        let list = items.filter { space.contains($0) }
+        ScrollView {
+            if list.isEmpty {
+                ContentUnavailableView {
+                    Label("Nothing here yet", systemImage: space.symbol)
+                } description: {
+                    Text(space.query.isEmpty ? "Open any card and add it to \(space.name)." : "Cards matching “\(space.query)” will appear here.")
+                }
+                .padding(.top, 80)
+            } else {
+                MasonryGrid(items: list, ns: zoom).padding(.top, 8)
+            }
+        }
+        .background(Color.canvas)
+        .navigationTitle(space.name)
+        .navigationSubtitle(space.query.isEmpty ? "\(list.count) cards" : "Smart · \(space.query)")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Edit", systemImage: "slider.horizontal.3") { editing = true }
+            }
+        }
+        .navigationDestination(for: Item.self) { item in
+            DetailView(item: item).navigationTransition(.zoom(sourceID: item.id, in: zoom))
+        }
+        .sheet(isPresented: $editing) { SpaceEditor(space: space) }
+    }
+}
+
+struct SpaceEditor: View {
+    let space: Space?
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    @Query private var items: [Item]
+    @State private var name = ""
+    @State private var query = ""
+    @State private var symbol = "square.stack"
+    @State private var confirmDelete = false
+
+    private let ideas: [(String, String, String)] = [
+        ("To-do", "is:todo", "checklist"), ("Important", "is:important", "star"), ("Voice notes", "type:voice", "waveform"),
+        ("Reading list", "type:article", "book"), ("Watch later", "type:video", "play.rectangle"), ("Wishlist", "type:product", "bag"),
+        ("Recipes", "#recipe", "fork.knife"), ("Ideas", "#idea", "lightbulb"), ("Work", "#work", "briefcase"), ("Inspiration", "type:image", "photo"),
+    ]
+    private let symbols = ["square.stack", "star", "heart", "lightbulb", "briefcase", "book", "fork.knife", "airplane", "bag", "music.note", "leaf", "house", "figure.run", "paintpalette", "checklist", "waveform"]
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Name", text: $name).font(.thought(.title3, weight: .semibold))
+                    TextField("Fill with a search, e.g. #recipe", text: $query)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                } footer: {
+                    Text(query.isEmpty ? "Leave the search empty to add cards by hand." :
+                         "\(items.filter { SearchQuery.parse(query).matches($0, spaces: []) }.count) cards match now. New ones will join automatically.")
+                }
+                Section("Icon") {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 12) {
+                        ForEach(symbols, id: \.self) { s in
+                            Button { symbol = s } label: {
+                                Image(systemName: s).font(.title3).frame(width: 44, height: 44)
+                                    .foregroundStyle(symbol == s ? .white : .primary)
+                                    .background(symbol == s ? Color.ember : Color.secondary.opacity(0.1), in: .circle)
+                            }
+                            .buttonStyle(.plain)
+                            .sensoryFeedback(.selection, trigger: symbol)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+                if space == nil {
+                    Section("Starters") {
+                        ForEach(ideas, id: \.0) { idea in
+                            Button {
+                                name = idea.0; query = idea.1; symbol = idea.2
+                            } label: {
+                                Label { Text(idea.0); Text(idea.1).foregroundStyle(.secondary) } icon: { Image(systemName: idea.2) }
+                            }
+                            .tint(.primary)
+                        }
+                    }
+                } else {
+                    Section {
+                        Button("Delete Space", role: .destructive) { confirmDelete = true }
+                    } footer: { Text("Cards stay in your mind.") }
+                }
+            }
+            .navigationTitle(space == nil ? "New Space" : "Edit Space")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(role: .cancel) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(role: .confirm) { save() }.disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+            .confirmationDialog("Delete this space?", isPresented: $confirmDelete) {
+                Button("Delete Space", role: .destructive) {
+                    if let space { context.delete(space); try? context.save() }
+                    dismiss()
+                }
+            }
+            .onAppear {
+                if let space { name = space.name; query = space.query; symbol = space.symbol }
+            }
+        }
+    }
+
+    private func save() {
+        let n = name.trimmingCharacters(in: .whitespaces), q = query.trimmingCharacters(in: .whitespaces)
+        if let space { space.name = n; space.query = q; space.symbol = symbol }
+        else { context.insert(Space(name: n, query: q, symbol: symbol)) }
+        try? context.save()
+        dismiss()
+    }
+}

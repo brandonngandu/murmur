@@ -2,7 +2,7 @@ import Foundation
 
 /// Murmur's search language: free words plus operators such as
 /// `#tag`, `type:video`, `color:red`, `site:youtube`, `is:important`, `is:todo`, `today`, `week`, `month`.
-struct Query {
+struct SearchQuery {
     enum Term {
         case word(String)
         case tag(String)
@@ -15,9 +15,9 @@ struct Query {
 
     var terms: [Term]
 
-    static func parse(_ text: String) -> Query {
+    static func parse(_ text: String) -> SearchQuery {
         let tokens = text.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
-        return Query(terms: tokens.compactMap { tok in
+        return SearchQuery(terms: tokens.compactMap { tok in
             if tok.hasPrefix("#"), tok.count > 1 { return .tag(String(tok.dropFirst())) }
             if let r = tok.firstIndex(of: ":") {
                 let key = tok[..<r], value = String(tok[tok.index(after: r)...])

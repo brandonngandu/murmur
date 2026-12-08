@@ -134,7 +134,7 @@ final class Space {
     }
 
     func contains(_ item: Item) -> Bool {
-        item.spaceIDs.contains(id) || (!query.isEmpty && Query.parse(query).matches(item, spaces: []))
+        item.spaceIDs.contains(id) || (!query.isEmpty && SearchQuery.parse(query).matches(item, spaces: []))
     }
 }
 
