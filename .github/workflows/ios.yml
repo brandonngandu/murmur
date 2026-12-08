@@ -113,7 +113,15 @@ jobs:
           cd screens
           git init -q && git checkout -q -b ci-screens
           git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screens for ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-screens
+          for i in 1 2 3 4 5; do git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-screens && break; sleep $((i*10)); done
+
+      - name: Keep screenshots as a build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: screens
+          if-no-files-found: ignore
 
   testflight:
     name: Upload to TestFlight
