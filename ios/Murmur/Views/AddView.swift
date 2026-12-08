@@ -12,7 +12,7 @@ struct AddView: View {
         var id: String { rawValue }
     }
 
-    @State private var kind: AddKind = .note
+    @State private var kind: AddKind
     @State private var title = ""
     @State private var text = ""
     @State private var link = ""
@@ -21,6 +21,8 @@ struct AddView: View {
     @State private var photo: PhotosPickerItem?
     @State private var image: UIImage?
     @FocusState private var focused: Bool
+
+    init(initial: AddKind = .note) { _kind = State(initialValue: initial) }
 
     var body: some View {
         NavigationStack {
@@ -66,7 +68,10 @@ struct AddView: View {
                         .disabled(!canSave)
                 }
             }
-            .onAppear { focused = true }
+            .onAppear {
+                if app.composeChecklist { text = "☐ "; app.composeChecklist = false }
+                focused = kind != .image
+            }
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)

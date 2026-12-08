@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct SpacesView: View {
+    @Environment(AppModel.self) private var app
     @Query(sort: \Space.created) private var spaces: [Space]
     @Query(sort: \Item.created, order: .reverse) private var items: [Item]
     @State private var editing: Space?
@@ -16,7 +17,9 @@ struct SpacesView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     Text("Spaces fill themselves. Give one a search like #recipe or type:video, and matching cards gather there.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.body)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
                         .lineSpacing(2)
                         .padding(.horizontal, Metric.margin + 4)
 
@@ -40,15 +43,32 @@ struct SpacesView: View {
                 .padding(.bottom, 30)
             }
             .background(Color.canvas)
-            .navigationTitle("Spaces")
+            .safeAreaInset(edge: .top, spacing: 0) {
+                TopBar {
+                    Button { app.showSettings = true } label: {
+                        Image(systemName: "gearshape")
+                            .font(.system(size: 17))
+                            .foregroundStyle(Color.ink.opacity(0.6))
+                            .frame(width: 44, height: 44)
+                            .background(Color.card, in: .circle)
+                            .shadow(color: .black.opacity(0.06), radius: 8, y: 2)
+                    }
+                    .buttonStyle(CardPressStyle())
+                    .accessibilityLabel("Settings")
+                } center: {
+                    Text("Spaces").font(.display(28)).tracking(-0.8)
+                } trailing: {
+                    Button { creating = true } label: { PlusCircle() }
+                        .buttonStyle(CardPressStyle())
+                        .accessibilityLabel("New Space")
+                }
+                .background(Color.canvas.ignoresSafeArea(edges: .top))
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) { MurmurTabBar() }
+            .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: Space.self) { space in
                 SpaceDetail(space: space)
                     .navigationTransition(.zoom(sourceID: space.id, in: zoom))
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("New Space", systemImage: "plus") { creating = true }
-                }
             }
             .sheet(isPresented: $creating) { SpaceEditor(space: nil) }
             .sheet(item: $editing) { SpaceEditor(space: $0) }

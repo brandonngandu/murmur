@@ -11,22 +11,26 @@ import UIKit
 
 extension Color {
     /// Set explicitly: Color.accentColor resolves to the current tint, which would make `.tint(.ember)` circular.
-    static let ember = dynamic(light: 0xFF5B14, dark: 0xFF6B2E)
-    static let emberDeep = Color(red: 0.96, green: 0.27, blue: 0.04)
-    static let emberLight = Color(red: 1.0, green: 0.52, blue: 0.24)
+    static let ember = dynamic(light: 0xEC6538, dark: 0xF07548)
+    static let emberDeep = Color(hex: 0xE2552A)
+    static let emberLight = Color(hex: 0xF4824F)
 
     /// The page everything sits on.
-    static let canvas = dynamic(light: 0xF4F2EE, dark: 0x000000)
+    static let canvas = dynamic(light: 0xF0F1F4, dark: 0x0D0E10)
     /// A card.
-    static let card = dynamic(light: 0xFFFFFF, dark: 0x1A1A1C)
+    static let card = dynamic(light: 0xFFFFFF, dark: 0x1B1C1F)
     /// A card that holds the person's own writing: a touch warmer than `card`.
-    static let paper = dynamic(light: 0xFFFDF8, dark: 0x1C1B19)
+    static let paper = dynamic(light: 0xFFFFFF, dark: 0x1B1C1F)
     /// Raised controls and quiet fills on top of a card.
-    static let fill = dynamic(light: 0xECE9E3, dark: 0x2A2A2D)
+    static let fill = dynamic(light: 0xE6E8EC, dark: 0x26282C)
     /// Lines between things.
     static let hairline = Color.primary.opacity(0.08)
     /// Primary text.
-    static let ink = dynamic(light: 0x1C1B19, dark: 0xF5F3EF)
+    static let ink = dynamic(light: 0x16171A, dark: 0xF2F3F5)
+    /// Body text: a soft, cool grey.
+    static let body = dynamic(light: 0x55595F, dark: 0xB4B8BF)
+    /// Bars and the tab bar.
+    static let chrome = dynamic(light: 0xFDFDFD, dark: 0x141518)
 
     static func dynamic(light: UInt32, dark: UInt32) -> Color {
         Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
@@ -50,6 +54,10 @@ extension UIColor {
 // MARK: Type
 
 extension Font {
+    /// The editorial serif for headlines. Pair with `.tracking(-size * 0.03)` for mymind's tight setting.
+    static func display(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
+        .system(size: size, weight: weight, design: .serif)
+    }
     /// New York, for the person's own words. Scales with Dynamic Type.
     static func thought(_ style: Font.TextStyle, weight: Font.Weight = .regular) -> Font {
         .system(style, design: .serif, weight: weight)
@@ -79,7 +87,7 @@ extension Font {
 // MARK: Shape & spacing
 
 enum Metric {
-    static let cardRadius: CGFloat = 20
+    static let cardRadius: CGFloat = 16
     static let gutter: CGFloat = 12
     static let margin: CGFloat = 16
     static let cardPadding: CGFloat = 14
@@ -109,8 +117,8 @@ struct CardSurface: ViewModifier {
         content
             .background(fill, in: .cardShape)
             .clipShape(.cardShape)
-            .overlay { RoundedRectangle.cardShape.strokeBorder(Color.hairline, lineWidth: 0.5) }
-            .shadow(color: .black.opacity(scheme == .dark ? 0 : 0.05), radius: 14, y: 6)
+            .overlay { if scheme == .dark { RoundedRectangle.cardShape.strokeBorder(Color.hairline, lineWidth: 0.5) } }
+            .shadow(color: .black.opacity(scheme == .dark ? 0 : 0.035), radius: 10, y: 3)
     }
 }
 

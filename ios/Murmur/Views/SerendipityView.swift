@@ -18,61 +18,78 @@ struct SerendipityView: View {
     private var current: Item? { deck.first.flatMap { id in items.first { $0.id == id } } }
     private var next: Item? { deck.dropFirst().first.flatMap { id in items.first { $0.id == id } } }
 
+    static let unlockAt = 20
+
     var body: some View {
         NavigationStack(path: $path) {
-            VStack(spacing: 0) {
-                Text(current == nil ? " " : "\(deck.count) to revisit")
-                    .font(Font.M.caption)
-                    .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
-                    .padding(.bottom, 12)
-
-                ZStack {
-                    if let next {
-                        ItemCard(item: next, large: true)
-                            .scaleEffect(0.94)
-                            .offset(y: 18)
-                            .opacity(0.6)
-                            .allowsHitTesting(false)
-                    }
-                    if let current {
-                        ItemCard(item: current, large: true)
-                            .contextMenu { ItemMenu(item: current) }
-                            .matchedTransitionSource(id: current.id, in: zoom)
-                            .overlay(alignment: .topLeading) { stamp }
-                            .offset(x: drag.width + leaving, y: drag.height * 0.25)
-                            .rotationEffect(.degrees(Double(drag.width + leaving) / 18), anchor: .bottom)
-                            .gesture(swipe)
-                            .onTapGesture { path = [current] }
-                            .id(current.id)
-                            .transition(.asymmetric(insertion: .scale(scale: 0.94).combined(with: .opacity), removal: .identity))
-                        Text("Saved \(current.created.formatted(.relative(presentation: .named)))")
-                            .font(.footnote).foregroundStyle(.secondary)
-                            .frame(maxHeight: .infinity, alignment: .bottom)
-                            .offset(y: 28)
-                    } else {
-                        ContentUnavailableView {
-                            Label("All caught up", systemImage: "sparkles")
-                        } description: {
-                            Text(items.isEmpty ? "Save a few things and they’ll resurface here." : "You’ve revisited everything lately. Come back in a few days.")
-                        } actions: {
-                            if !items.isEmpty { Button("Shuffle again") { buildDeck(force: true) }.buttonStyle(.glass) }
-                        }
-                    }
+            ZStack {
+                Atmosphere(mood: .sky)
+                if items.count < Self.unlockAt {
+                    SerendipityLocked(count: items.count, total: Self.unlockAt)
+                } else {
+                    deckView
                 }
-                .frame(maxWidth: 380, maxHeight: .infinity)
-                .padding(.horizontal, 28)
-
-                if current != nil { controls.padding(.vertical, 26) }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.canvas)
-            .navigationTitle("Serendipity")
+            .safeAreaInset(edge: .bottom, spacing: 0) { MurmurTabBar() }
+            .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: Item.self) { item in
                 DetailView(item: item).navigationTransition(.zoom(sourceID: item.id, in: zoom))
             }
             .sensoryFeedback(.impact(weight: .medium), trigger: decisions)
             .onAppear { if deck.isEmpty { buildDeck() } }
+        }
+    }
+
+    private var deckView: some View {
+        VStack(spacing: 0) {
+            VStack(spacing: 6) {
+                Eyebrow("Serendipity")
+                Text(current == nil ? " " : "\(deck.count) to rediscover")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.body)
+                    .contentTransition(.numericText())
+            }
+            .padding(.top, 16)
+            .padding(.bottom, 18)
+
+            ZStack {
+                if let next {
+                    ItemCard(item: next, large: true)
+                        .scaleEffect(0.94)
+                        .offset(y: 18)
+                        .opacity(0.6)
+                        .allowsHitTesting(false)
+                }
+                if let current {
+                    ItemCard(item: current, large: true)
+                        .contextMenu { ItemMenu(item: current) }
+                        .matchedTransitionSource(id: current.id, in: zoom)
+                        .overlay(alignment: .topLeading) { stamp }
+                        .offset(x: drag.width + leaving, y: drag.height * 0.25)
+                        .rotationEffect(.degrees(Double(drag.width + leaving) / 18), anchor: .bottom)
+                        .gesture(swipe)
+                        .onTapGesture { path = [current] }
+                        .id(current.id)
+                        .transition(.asymmetric(insertion: .scale(scale: 0.94).combined(with: .opacity), removal: .identity))
+                } else {
+                    VStack(spacing: 14) {
+                        Headline("All caught up.", size: 38)
+                        Lede("You’ve walked through everything lately. Come back in a few days.")
+                        Button { buildDeck(force: true) } label: { PillLabel(title: "Shuffle again", symbol: "shuffle") }
+                            .buttonStyle(CardPressStyle())
+                    }
+                    .padding(.horizontal, 20)
+                }
+            }
+            .frame(maxWidth: 380, maxHeight: .infinity)
+            .padding(.horizontal, 28)
+
+            if let current {
+                Text("Saved \(current.created.formatted(.relative(presentation: .named)))")
+                    .font(.footnote).foregroundStyle(Color.body)
+                    .padding(.top, 14)
+                controls.padding(.vertical, 20)
+            }
         }
     }
 
@@ -150,5 +167,83 @@ struct SerendipityView: View {
         var pool = items.filter { !$0.done && (force || ($0.seenAt ?? .distantPast) < week) }
         pool.sort { ($0.seenAt ?? $0.created) < ($1.seenAt ?? $1.created) }
         deck = Array(pool.prefix(40)).shuffled().map(\.id)
+    }
+}
+
+
+/// Before there's enough to rediscover: a gentle goal, drawn as a ring of dots.
+struct SerendipityLocked: View {
+    let count: Int
+    let total: Int
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 20)
+            LogoGlyph(size: 34, color: Color.ink.opacity(0.45))
+                .padding(.bottom, 36)
+            Eyebrow("Serendipity")
+                .padding(.bottom, 18)
+            Headline("Keep saving to\nunlock this place.", size: 42)
+                .padding(.horizontal, 24)
+            Lede("A slow walk back through your own mind, one forgotten card at a time. It opens once there’s enough to rediscover.")
+                .padding(.horizontal, 34)
+                .padding(.top, 18)
+            Spacer(minLength: 28)
+            DotRing(count: count, total: total)
+                .frame(width: 136, height: 136)
+            Text(progressText)
+                .font(.system(size: 18))
+                .foregroundStyle(Color.ink.opacity(0.7))
+                .padding(.top, 24)
+            Button("What can I save?") { app.showCapture = true }
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(Color.ember)
+                .padding(.top, 8)
+            Spacer(minLength: 24)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var progressText: String {
+        let f = NumberFormatter()
+        f.numberStyle = .spellOut
+        let so = f.string(from: NSNumber(value: count)) ?? "\(count)"
+        let left = f.string(from: NSNumber(value: max(0, total - count))) ?? "\(total - count)"
+        return "\(so.prefix(1).uppercased() + so.dropFirst()) so far, \(left) to go."
+    }
+}
+
+struct DotRing: View {
+    let count: Int
+    let total: Int
+    @State private var shown = false
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<total, id: \.self) { i in
+                let on = i < count
+                Circle()
+                    .fill(on ? Color.ember : Color.ink.opacity(0.14))
+                    .frame(width: on ? 8 : 6, height: on ? 8 : 6)
+                    .offset(y: -62)
+                    .rotationEffect(.degrees(Double(i) / Double(total) * 360))
+                    .opacity(shown ? 1 : 0)
+                    .scaleEffect(shown ? 1 : 0.2)
+                    .animation(.spring(response: 0.5, dampingFraction: 0.7).delay(Double(i) * 0.03), value: shown)
+            }
+            VStack(spacing: 2) {
+                Text("\(count)")
+                    .font(.display(44))
+                    .contentTransition(.numericText())
+                Text("OF \(total)")
+                    .font(.system(size: 12, weight: .medium))
+                    .tracking(1.6)
+                    .foregroundStyle(Color.ink.opacity(0.5))
+            }
+        }
+        .onAppear { shown = true }
+        .accessibilityElement()
+        .accessibilityLabel("\(count) of \(total) cards saved")
     }
 }

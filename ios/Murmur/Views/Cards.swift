@@ -7,7 +7,7 @@ struct ItemCard: View {
     var large = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
+        VStack(spacing: 8) {
             surface
                 .opacity(item.done ? 0.5 : 1)
             caption
@@ -28,37 +28,36 @@ struct ItemCard: View {
         }
     }
 
-    private var caption: some View {
-        HStack(spacing: 5) {
-            if item.starred {
-                Image(systemName: "star.fill")
-                    .foregroundStyle(Color.ember)
-                    .transition(.scale.combined(with: .opacity))
-            }
-            if !item.enriched {
-                Image(systemName: "sparkle")
-                    .foregroundStyle(Color.ember)
-                    .symbolEffect(.pulse, options: .repeating)
-            }
-            if item.done { Image(systemName: "checkmark") }
-            if item.kind == .image, !item.colorHexes.isEmpty {
-                HStack(spacing: 3) {
-                    ForEach(item.colorHexes.prefix(4), id: \.self) { Circle().fill(Color(hex: $0)).frame(width: 7, height: 7) }
+    @ViewBuilder private var caption: some View {
+        let text = captionText
+        if !text.isEmpty || item.starred || !item.enriched || item.done {
+            HStack(spacing: 5) {
+                if item.starred {
+                    Image(systemName: "star.fill").font(.system(size: 10)).foregroundStyle(Color.ember)
                 }
+                if !item.enriched {
+                    Image(systemName: "sparkle")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Color.ember)
+                        .symbolEffect(.pulse, options: .repeating)
+                }
+                if item.done { Image(systemName: "checkmark").font(.system(size: 10, weight: .semibold)) }
+                Text(text).lineLimit(1)
             }
-            Text(captionText).lineLimit(1)
+            .font(.system(size: 14))
+            .foregroundStyle(Color.ink.opacity(0.38))
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 4)
         }
-        .font(Font.M.caption)
-        .foregroundStyle(.secondary)
-        .padding(.horizontal, 4)
     }
 
     private var captionText: String {
         switch item.kind {
         case .link: return item.siteName ?? item.host
-        case .image: return item.title.isEmpty ? item.created.friendly : item.title
-        case .quote: return (item.source ?? "").isEmpty ? item.created.friendly : item.source!
-        default: return item.created.friendly
+        case .image: return item.title
+        case .quote: return item.source ?? ""
+        case .voice: return item.created.friendly
+        case .note: return ""
         }
     }
 
@@ -70,96 +69,117 @@ struct ItemCard: View {
                 Image(systemName: "play.fill")
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(.white)
-                    .frame(width: 26, height: 26)
+                    .frame(width: 28, height: 28)
                     .background(Color.ember, in: .circle)
-                WaveformView(peaks: item.peaks, bars: large ? 40 : 22, tint: .primary.opacity(0.28))
+                WaveformView(peaks: item.peaks, bars: large ? 40 : 22, tint: Color.ember.opacity(0.45))
                     .frame(height: 20)
                 Text(formatDuration(item.duration))
-                    .font(.caption2.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 12, weight: .medium).monospacedDigit())
+                    .foregroundStyle(Color.ink.opacity(0.4))
             }
             if item.userTitle || item.summary != nil {
                 Text(item.displayTitle)
-                    .font(Font.M.cardTitle)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Color.ink)
                     .lineLimit(2)
             }
             if !item.text.isEmpty {
                 Text(item.text)
-                    .font(Font.M.cardBody)
+                    .font(.system(size: 15))
                     .lineSpacing(2)
-                    .foregroundStyle(item.userTitle || item.summary != nil ? .secondary : .primary)
+                    .foregroundStyle(Color.body)
                     .lineLimit(large ? 14 : 5)
             } else if !(item.userTitle || item.summary != nil) {
-                Text("Voice note")
-                    .font(Font.M.cardTitle)
-                    .foregroundStyle(.secondary)
+                Text("Voice note").font(.system(size: 15)).foregroundStyle(Color.body)
             }
         }
-        .padding(Metric.cardPadding)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var note: some View {
         VStack(alignment: .leading, spacing: 6) {
             if !item.title.isEmpty {
-                Text(item.title).font(Font.M.cardTitle).lineLimit(2)
+                Text(item.title)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Color.ink)
+                    .lineLimit(2)
             }
             NoteBody(text: item.text, lineLimit: large ? 18 : 8)
         }
-        .padding(Metric.cardPadding)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var quote: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(spacing: 6) {
             Text("“")
-                .font(.system(size: 44, weight: .regular, design: .serif))
-                .foregroundStyle(Color.ember)
-                .frame(height: 26, alignment: .top)
-                .accessibilityHidden(true)
+                .font(.display(30))
+                .foregroundStyle(Color.ink.opacity(0.35))
+                .frame(height: 16)
             Text(item.text)
-                .font(large ? .system(.title2, design: .serif).italic() : Font.M.quote)
-                .lineSpacing(3)
+                .font(.display(large ? 24 : 17))
+                .tracking(-0.2)
+                .lineSpacing(2)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Color.ink)
                 .lineLimit(large ? 16 : 9)
+            Text("”")
+                .font(.display(30))
+                .foregroundStyle(Color.ink.opacity(0.35))
+                .frame(height: 16)
         }
-        .padding(.horizontal, Metric.cardPadding + 2)
-        .padding(.vertical, Metric.cardPadding + 2)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 20)
+        .frame(maxWidth: .infinity)
     }
 
-    private var link: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            if item.imageFile != nil {
-                StoredImage(name: item.imageFile, aspect: max(item.imageAspect, 1.2))
-                    .overlay {
-                        if item.sub == .video {
-                            Image(systemName: "play.fill")
-                                .font(.body)
-                                .foregroundStyle(.white)
-                                .frame(width: 44, height: 44)
-                                .glassEffect(.regular, in: .circle)
-                        }
+    @ViewBuilder private var link: some View {
+        if item.imageFile != nil {
+            StoredImage(name: item.imageFile, aspect: max(item.imageAspect, 0.8))
+                .overlay {
+                    if item.sub == .video {
+                        Image(systemName: "play.fill")
+                            .font(.system(size: 20))
+                            .foregroundStyle(.white)
+                            .frame(width: 52, height: 52)
+                            .glassEffect(.regular, in: .circle)
                     }
-                    .overlay(alignment: .bottomLeading) {
-                        if let p = item.price {
-                            Text(p).font(.caption.weight(.semibold))
-                                .padding(.horizontal, 9).padding(.vertical, 5)
-                                .glassEffect(.regular, in: .capsule)
-                                .padding(8)
-                        }
+                }
+                .overlay(alignment: .topLeading) { sourceBadge }
+                .overlay(alignment: .bottomLeading) {
+                    if let p = item.price {
+                        Text(p).font(.caption.weight(.semibold))
+                            .padding(.horizontal, 9).padding(.vertical, 5)
+                            .background(Color.card, in: .capsule)
+                            .padding(10)
                     }
-            }
-            VStack(alignment: .leading, spacing: 5) {
+                }
+        } else {
+            VStack(alignment: .leading, spacing: 8) {
                 Text(item.displayTitle)
-                    .font(item.imageFile == nil ? .system(.title3, design: .serif, weight: .medium) : Font.M.cardTitle)
-                    .lineLimit(item.imageFile == nil ? 4 : 2)
-                if item.imageFile == nil, let s = item.summary {
-                    Text(s).font(.footnote).foregroundStyle(.secondary).lineLimit(3)
+                    .font(.display(20))
+                    .tracking(-0.4)
+                    .foregroundStyle(Color.ink)
+                    .lineLimit(4)
+                if let s = item.summary {
+                    Text(s).font(.system(size: 14)).foregroundStyle(Color.body).lineLimit(3)
                 }
             }
-            .padding(Metric.cardPadding)
+            .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+
+    /// The small white circle in the corner that says where a card came from.
+    private var sourceBadge: some View {
+        Image(systemName: item.sub?.symbol ?? "link")
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(Color.ink.opacity(0.7))
+            .frame(width: 30, height: 30)
+            .background(.white.opacity(0.92), in: .circle)
+            .padding(10)
+            .accessibilityHidden(true)
     }
 }
 
@@ -167,7 +187,7 @@ struct ItemCard: View {
 struct NoteBody: View {
     let text: String
     var lineLimit = 8
-    var font: Font = Font.M.cardBody
+    var font: Font = .system(size: 15)
     var onToggle: ((Int) -> Void)?
 
     var body: some View {
@@ -184,7 +204,7 @@ struct NoteBody: View {
                                 .contentTransition(.symbolEffect(.replace))
                             Text(line.dropFirst().trimmingCharacters(in: .whitespaces))
                                 .strikethrough(done, color: .secondary)
-                                .foregroundStyle(done ? .secondary : .primary)
+                                .foregroundStyle(done ? Color.ink.opacity(0.35) : Color.body)
                                 .multilineTextAlignment(.leading)
                         }
                     }
@@ -192,7 +212,7 @@ struct NoteBody: View {
                     .disabled(onToggle == nil)
                     .sensoryFeedback(.selection, trigger: done)
                 } else if !line.isEmpty {
-                    Text(line).foregroundStyle(.primary).lineSpacing(2)
+                    Text(line).foregroundStyle(Color.body).lineSpacing(2)
                 }
             }
         }

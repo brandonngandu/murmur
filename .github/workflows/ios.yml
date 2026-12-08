@@ -94,11 +94,15 @@ jobs:
           shoot 1-mind -skipIntro
           shoot 2-spaces -skipIntro -tab spaces
           shoot 3-serendipity -skipIntro -tab serendipity
-          shoot 4-search -skipIntro -tab search
+          shoot 4-search -skipIntro -search -
           shoot 5-detail -skipIntro -open note
           shoot 6-voice -skipIntro -open voice
           shoot 7-record -skipIntro -record
           shoot 8-add -skipIntro -add
+          shoot a-onboard-0 -skipIntro -onboarding
+          shoot b-onboard-2 -skipIntro -onboarding -onboardPage 2
+          shoot c-onboard-4 -skipIntro -onboarding -onboardPage 4
+          shoot d-compose -skipIntro -compose note
           xcrun simctl terminate "$UDID" com.brandonngandu.murmur || true
           xcrun simctl launch "$UDID" com.brandonngandu.murmur -demo
           sleep 1.2; xcrun simctl io "$UDID" screenshot ../screens/0-intro-a.png

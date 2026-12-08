@@ -289,14 +289,7 @@ struct RecorderView: View {
     }
 
     private var background: some View {
-        ZStack {
-            Color.canvas
-            // A low, warm glow that breathes with your voice.
-            RadialGradient(colors: [Color.ember.opacity(0.16), .clear], center: .bottom, startRadius: 0, endRadius: 460)
-                .scaleEffect(x: 1.4, y: 1 + CGFloat(rec.isPaused ? 0 : (rec.levels.last ?? 0)) * 0.35, anchor: .bottom)
-                .animation(.easeOut(duration: 0.18), value: rec.levels.last ?? 0)
-        }
-        .ignoresSafeArea()
+        Atmosphere(mood: .warm)
     }
 
     private var topBar: some View {
@@ -307,7 +300,8 @@ struct RecorderView: View {
                 Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .background(Color.card, in: .circle)
+            .shadow(color: .black.opacity(0.07), radius: 10, y: 3)
             .accessibilityLabel("Discard")
 
             Spacer()
@@ -322,7 +316,8 @@ struct RecorderView: View {
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .background(Color.card, in: .circle)
+            .shadow(color: .black.opacity(0.07), radius: 10, y: 3)
             .accessibilityLabel(important ? "Important" : "Mark as important")
             .sensoryFeedback(.selection, trigger: important)
         }
@@ -341,13 +336,16 @@ struct RecorderView: View {
                 Text(status)
                     .contentTransition(.opacity)
             }
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .font(.system(size: 13, weight: .medium))
+            .tracking(1.6)
+            .textCase(.uppercase)
+            .foregroundStyle(Color.ink.opacity(0.7))
             .animation(.snappy, value: status)
 
             TimelineView(.animation(minimumInterval: 0.1, paused: !rec.isRecording || rec.isPaused)) { ctx in
                 Text(formatDuration(rec.elapsed(at: ctx.date)))
-                    .font(.system(size: 76, weight: .light, design: .serif).monospacedDigit())
+                    .font(.display(84).monospacedDigit())
+                    .tracking(-3)
                     .contentTransition(.numericText(countsDown: false))
                     .animation(.snappy, value: Int(rec.elapsed(at: ctx.date)))
             }
@@ -360,7 +358,7 @@ struct RecorderView: View {
         if rec.error != nil { return "Microphone unavailable" }
         if !rec.isRecording { return "Starting…" }
         if rec.isPaused { return "Paused" }
-        return rec.transcribing ? "Recording · Transcribing on iPhone" : "Recording"
+        return "Listening"
     }
 
     private var transcript: some View {
@@ -370,14 +368,15 @@ struct RecorderView: View {
                     if let e = rec.error {
                         Text(e).foregroundStyle(.secondary)
                     } else if rec.transcript.isEmpty {
-                        Text(rec.transcribing ? "Listening…" : "Say what’s on your mind.")
+                        Text("Say what’s on your mind.")
                             .foregroundStyle(.tertiary)
                     } else {
                         Text("\(Text(rec.finalText))\(Text(rec.finalText.isEmpty ? "" : " "))\(Text(rec.partialText).foregroundStyle(.secondary))")
                     }
                 }
-                .font(.system(.title3, design: .serif))
-                .lineSpacing(5)
+                .font(.display(24))
+                .tracking(-0.4)
+                .lineSpacing(4)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 12)
@@ -404,17 +403,18 @@ struct RecorderView: View {
                     .frame(width: 60, height: 60)
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .background(Color.card, in: .circle)
+            .shadow(color: .black.opacity(0.07), radius: 10, y: 3)
             .accessibilityLabel(rec.isPaused ? "Resume" : "Pause")
             .sensoryFeedback(.impact(weight: .light), trigger: rec.isPaused)
             .disabled(!rec.isRecording)
 
             Button(action: save) {
                 ZStack {
-                    Circle().fill(LinearGradient(colors: [.emberLight, .emberDeep], startPoint: .top, endPoint: .bottom))
-                    RoundedRectangle(cornerRadius: 7, style: .continuous).fill(.white).frame(width: 26, height: 26)
+                    Blob(energy: rec.isPaused ? 0 : CGFloat(rec.levels.last ?? 0))
+                    RoundedRectangle(cornerRadius: 6, style: .continuous).fill(.white).frame(width: 24, height: 24)
                 }
-                .frame(width: 84, height: 84)
+                .frame(width: 96, height: 96)
                 .shadow(color: Color.ember.opacity(0.35), radius: 18, y: 8)
             }
             .buttonStyle(CardPressStyle())
