@@ -75,7 +75,7 @@ struct SerendipityView: View {
     }
 
     @ViewBuilder private var stamp: some View {
-        let x = drag.width
+        let x: CGFloat = drag.width
         if abs(x) > 24 {
             Label(x > 0 ? "Keep" : "Let go", systemImage: x > 0 ? "checkmark" : "xmark")
                 .font(.headline)
@@ -83,7 +83,7 @@ struct SerendipityView: View {
                 .padding(.horizontal, 14).padding(.vertical, 8)
                 .glassEffect(.regular, in: .capsule)
                 .padding(14)
-                .opacity(min(1, (abs(x) - 24) / 60))
+                .opacity(Double(min(CGFloat(1), (abs(x) - 24) / 60)))
                 .frame(maxWidth: .infinity, alignment: x > 0 ? .leading : .trailing)
         }
     }
