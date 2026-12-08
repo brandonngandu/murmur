@@ -9,7 +9,6 @@ struct ItemCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
             surface
-                .overlay(alignment: .topTrailing) { if item.starred { importantMark } }
                 .opacity(item.done ? 0.5 : 1)
             caption
         }
@@ -29,19 +28,13 @@ struct ItemCard: View {
         }
     }
 
-    private var importantMark: some View {
-        Image(systemName: "star.fill")
-            .font(.system(size: 9, weight: .bold))
-            .foregroundStyle(.white)
-            .frame(width: 20, height: 20)
-            .background(Color.ember, in: .circle)
-            .padding(10)
-            .transition(.scale.combined(with: .opacity))
-            .accessibilityHidden(true)
-    }
-
     private var caption: some View {
         HStack(spacing: 5) {
+            if item.starred {
+                Image(systemName: "star.fill")
+                    .foregroundStyle(Color.ember)
+                    .transition(.scale.combined(with: .opacity))
+            }
             if !item.enriched {
                 Image(systemName: "sparkle")
                     .foregroundStyle(Color.ember)
