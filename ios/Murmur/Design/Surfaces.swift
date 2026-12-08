@@ -9,14 +9,18 @@ struct Atmosphere: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        ZStack {
-            base
-            Circle().fill(glowA).frame(width: 460, height: 460).blur(radius: 110).offset(x: -150, y: -280)
-            Circle().fill(glowB).frame(width: 420, height: 420).blur(radius: 120).offset(x: 160, y: 260)
-            Circle().fill(glowC).frame(width: 300, height: 300).blur(radius: 100).offset(x: 120, y: -40)
-            Grain()
-        }
-        .ignoresSafeArea()
+        // Glows live in an overlay so their fixed sizes never widen the layout around them.
+        base
+            .overlay {
+                ZStack {
+                    Circle().fill(glowA).frame(width: 460, height: 460).blur(radius: 110).offset(x: -150, y: -280)
+                    Circle().fill(glowB).frame(width: 420, height: 420).blur(radius: 120).offset(x: 160, y: 260)
+                    Circle().fill(glowC).frame(width: 300, height: 300).blur(radius: 100).offset(x: 120, y: -40)
+                }
+            }
+            .overlay { Grain() }
+            .clipped()
+            .ignoresSafeArea()
         .accessibilityHidden(true)
     }
 

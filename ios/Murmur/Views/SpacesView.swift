@@ -27,7 +27,6 @@ struct SpacesView: View {
                         ForEach(spaces) { space in
                             NavigationLink(value: space) {
                                 SpaceTile(space: space, items: items.filter { space.contains($0) })
-                                    .matchedTransitionSource(id: space.id, in: zoom)
                             }
                             .buttonStyle(CardPressStyle())
                             .contextMenu {
@@ -68,7 +67,6 @@ struct SpacesView: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: Space.self) { space in
                 SpaceDetail(space: space)
-                    .navigationTransition(.zoom(sourceID: space.id, in: zoom))
             }
             .sheet(isPresented: $creating) { SpaceEditor(space: nil) }
             .sheet(item: $editing) { SpaceEditor(space: $0) }
@@ -172,7 +170,7 @@ struct SpaceDetail: View {
             }
         }
         .navigationDestination(for: Item.self) { item in
-            DetailView(item: item).navigationTransition(.zoom(sourceID: item.id, in: zoom))
+            DetailView(item: item)
         }
         .sheet(isPresented: $editing) { SpaceEditor(space: space) }
     }

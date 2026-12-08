@@ -116,9 +116,12 @@ struct RootView: View {
             case "serendipity": app.tab = .serendipity
             default: break
             }
-            if LaunchArgs.has("-record") { app.showRecorder = true }
-            if LaunchArgs.has("-add") { app.showCapture = true }
-            if let k = LaunchArgs.value("-compose") { app.compose = AddView.AddKind(rawValue: k.capitalized) }
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(0.6))
+                if LaunchArgs.has("-record") { app.showRecorder = true }
+                if LaunchArgs.has("-add") { app.showCapture = true }
+                if let k = LaunchArgs.value("-compose") { app.compose = AddView.AddKind(rawValue: k.capitalized) }
+            }
         }
     }
 

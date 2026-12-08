@@ -48,7 +48,6 @@ struct MindView: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: Item.self) { item in
                 DetailView(item: item)
-                    .navigationTransition(.zoom(sourceID: item.id, in: zoom))
             }
             .animation(.murmur, value: searchFocused)
             .animation(.murmur, value: filters)
@@ -331,9 +330,6 @@ struct MasonryGrid: View {
                     ForEach(Array(cols[c].enumerated()), id: \.element.id) { idx, item in
                         NavigationLink(value: item) {
                             ItemCard(item: item)
-                                .matchedTransitionSource(id: item.id, in: ns) { src in
-                                    src.clipShape(.cardShape)
-                                }
                         }
                         .buttonStyle(CardPressStyle())
                         .contextMenu { ItemMenu(item: item) } preview: {

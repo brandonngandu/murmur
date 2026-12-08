@@ -33,7 +33,7 @@ struct SerendipityView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) { MurmurTabBar() }
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: Item.self) { item in
-                DetailView(item: item).navigationTransition(.zoom(sourceID: item.id, in: zoom))
+                DetailView(item: item)
             }
             .sensoryFeedback(.impact(weight: .medium), trigger: decisions)
             .onAppear { if deck.isEmpty { buildDeck() } }
@@ -63,7 +63,6 @@ struct SerendipityView: View {
                 if let current {
                     ItemCard(item: current, large: true)
                         .contextMenu { ItemMenu(item: current) }
-                        .matchedTransitionSource(id: current.id, in: zoom)
                         .overlay(alignment: .topLeading) { stamp }
                         .offset(x: drag.width + leaving, y: drag.height * 0.25)
                         .rotationEffect(.degrees(Double(drag.width + leaving) / 18), anchor: .bottom)

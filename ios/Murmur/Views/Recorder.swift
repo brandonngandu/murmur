@@ -277,7 +277,7 @@ struct RecorderView: View {
         }
         .task {
             withAnimation(.murmur.delay(0.05)) { appeared = true }
-            await rec.start(transcribe: liveTranscription)
+            await rec.start(transcribe: liveTranscription && !LaunchArgs.has("-demo"))
         }
         .sensoryFeedback(.impact(weight: .medium), trigger: rec.isRecording) { _, new in new }
         .sensoryFeedback(.success, trigger: saving) { _, new in new }
