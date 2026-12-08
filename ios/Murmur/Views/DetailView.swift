@@ -11,33 +11,32 @@ struct DetailView: View {
     @State private var editingNote = false
     @State private var newTag = ""
     @State private var confirmDelete = false
-    @State private var organizing = false
     @FocusState private var focus: Field?
     enum Field { case title, body, note, tag }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: 0) {
                 media
-                titleField
-                if let s = item.summary, !s.isEmpty { summary(s) }
-                content
+                header.padding(.top, item.kind == .note || item.kind == .quote ? 4 : 22)
+                if let s = item.summary, !s.isEmpty { summary(s).padding(.top, 22) }
+                content.padding(.top, 22)
                 if let r = item.recognizedText, !r.isEmpty {
-                    section("Text in image") { Text(r).font(.callout).textSelection(.enabled) }
+                    section("Text in image") { Text(r).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }
                 }
-                tags
-                if !item.colorHexes.isEmpty { colors }
+                section("Tags") { tags }
+                if !item.colorHexes.isEmpty { section("Colours") { colors } }
+                section("Spaces") { spacesRow }
                 section("Mind notes") {
                     TextField("Add a note to yourself…", text: $item.note, axis: .vertical)
-                        .font(.thought(.body))
+                        .font(Font.M.reading)
                         .focused($focus, equals: .note)
-                        .lineLimit(2...)
+                        .lineLimit(1...)
                 }
-                spacesSection
-                meta
+                footer.padding(.top, 28)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 40)
+            .padding(.horizontal, 22)
+            .padding(.bottom, 48)
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Color.canvas)
@@ -50,7 +49,7 @@ struct DetailView: View {
             }
             ToolbarItemGroup(placement: .bottomBar) {
                 Button {
-                    withAnimation(.murmur) { item.starred.toggle() }
+                    withAnimation(.snappy) { item.starred.toggle() }
                 } label: {
                     Image(systemName: item.starred ? "star.fill" : "star")
                         .foregroundStyle(item.starred ? Color.ember : .primary)
@@ -60,7 +59,7 @@ struct DetailView: View {
                 .sensoryFeedback(.impact(weight: .light), trigger: item.starred)
 
                 Button {
-                    withAnimation(.murmur) { item.done.toggle() }
+                    withAnimation(.snappy) { item.done.toggle() }
                 } label: {
                     Image(systemName: item.done ? "checkmark.circle.fill" : "checkmark.circle")
                         .foregroundStyle(item.done ? Color.ember : .primary)
@@ -88,43 +87,34 @@ struct DetailView: View {
                 Task {
                     try? await Task.sleep(for: .seconds(0.35))
                     Actions.delete(item, in: context)
-                    app.say("Deleted")
+                    app.say("Deleted", symbol: "trash.fill")
                 }
             }
+        } message: {
+            Text("It will be removed from your mind and every space.")
         }
         .onChange(of: item.title) { _, _ in if focus == .title { item.userTitle = true } }
+        .onChange(of: focus) { _, f in if f != .body { editingNote = false } }
         .onDisappear {
             Tagger.retag(item)
             try? context.save()
         }
     }
 
-    // MARK: sections
+    // MARK: Sections
 
     @ViewBuilder private var media: some View {
         switch item.kind {
         case .image:
             StoredImage(name: item.imageFile, aspect: item.imageAspect)
-                .clipShape(.rect(cornerRadius: 22, style: .continuous))
-                .cardShadow()
+                .cardSurface(.fill)
                 .padding(.top, 8)
         case .link:
-            VStack(alignment: .leading, spacing: 12) {
-                if item.imageFile != nil {
-                    StoredImage(name: item.imageFile, aspect: max(item.imageAspect, 1.2))
-                        .clipShape(.rect(cornerRadius: 22, style: .continuous))
-                        .cardShadow()
-                }
-                if let url = item.url {
-                    Link(destination: url) {
-                        Label(item.siteName ?? item.host, systemImage: "safari")
-                            .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, 6).padding(.vertical, 2)
-                    }
-                    .buttonStyle(.glass)
-                }
+            if item.imageFile != nil {
+                StoredImage(name: item.imageFile, aspect: max(item.imageAspect, 1.2))
+                    .cardSurface(.fill)
+                    .padding(.top, 8)
             }
-            .padding(.top, 8)
         case .voice:
             VoicePlayer(item: item).padding(.top, 8)
         default:
@@ -132,30 +122,51 @@ struct DetailView: View {
         }
     }
 
-    @ViewBuilder private var titleField: some View {
-        if item.kind != .quote {
-            TextField(item.kind == .voice ? "Voice note" : "Untitled", text: $item.title, axis: .vertical)
-                .font(.thought(.largeTitle, weight: .semibold))
-                .focused($focus, equals: .title)
-                .submitLabel(.done)
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                Image(systemName: item.kind == .link ? (item.sub?.symbol ?? item.kind.symbol) : item.kind.symbol)
+                Text(metaLine)
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.secondary)
+
+            if item.kind != .quote {
+                TextField(item.kind == .voice ? "Voice note" : "Untitled", text: $item.title, axis: .vertical)
+                    .font(Font.M.title)
+                    .focused($focus, equals: .title)
+                    .submitLabel(.done)
+            }
+            if item.kind == .link, let url = item.url {
+                Link(destination: url) {
+                    HStack(spacing: 5) {
+                        Text(item.siteName ?? item.host)
+                        Image(systemName: "arrow.up.right").imageScale(.small)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                }
+                .tint(Color.ember)
+            }
         }
     }
 
+    private var metaLine: String {
+        var parts: [String] = []
+        if item.kind == .link, let sub = item.sub, sub != .other { parts.append(sub.label) } else { parts.append(item.kind.label) }
+        if item.kind == .voice { parts.append(formatDuration(item.duration)) }
+        parts.append(item.created.friendly)
+        return parts.joined(separator: "  ·  ")
+    }
+
     private func summary(_ s: String) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label("Summary", systemImage: "apple.intelligence")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
-            Text(s).font(.thought(.title3))
+        HStack(alignment: .top, spacing: 14) {
+            Capsule().fill(Color.ember).frame(width: 3)
+            VStack(alignment: .leading, spacing: 6) {
+                SectionLabel("Summary", symbol: "sparkles")
+                Text(s).font(Font.M.reading).lineSpacing(3)
+            }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary, in: .rect(cornerRadius: 20, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .strokeBorder(LinearGradient(colors: [.emberLight.opacity(0.6), .purple.opacity(0.35), .blue.opacity(0.3)],
-                                             startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
-        }
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder private var content: some View {
@@ -163,138 +174,145 @@ struct DetailView: View {
         case .note:
             if editingNote || item.text.isEmpty {
                 TextField("Start writing…", text: $item.text, axis: .vertical)
-                    .font(.thought(.title3))
+                    .font(.system(.title3, design: .serif))
+                    .lineSpacing(4)
                     .focused($focus, equals: .body)
                     .lineLimit(6...)
                     .onAppear { if item.text.isEmpty { focus = .body } }
             } else {
-                NoteBody(text: item.text, lineLimit: 500) { toggleLine($0) }
-                    .font(.thought(.title3))
+                NoteBody(text: item.text, lineLimit: 500, font: .system(.title3, design: .serif)) { toggleLine($0) }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(.rect)
                     .onTapGesture { withAnimation(.snappy) { editingNote = true }; focus = .body }
             }
         case .voice:
-            section("Transcript") {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionLabel("Transcript")
                 TextField("Type or dictate what you said", text: $item.text, axis: .vertical)
-                    .font(.thought(.body))
+                    .font(Font.M.reading)
+                    .lineSpacing(4)
                     .focused($focus, equals: .body)
                     .lineLimit(3...)
             }
         case .quote:
-            VStack(alignment: .leading, spacing: 12) {
-                Image(systemName: "quote.opening").font(.largeTitle.weight(.bold)).foregroundStyle(Color.ember)
+            VStack(alignment: .leading, spacing: 14) {
+                Text("“")
+                    .font(.system(size: 64, design: .serif))
+                    .foregroundStyle(Color.ember)
+                    .frame(height: 34, alignment: .top)
                 TextField("Quote", text: $item.text, axis: .vertical)
-                    .font(.thought(.title, weight: .regular))
+                    .font(.system(.title, design: .serif).italic())
+                    .lineSpacing(4)
                     .focused($focus, equals: .body)
                 TextField("Source", text: Binding(get: { item.source ?? "" }, set: { item.source = $0 }))
                     .font(.headline)
                     .foregroundStyle(.secondary)
             }
-            .padding(.top, 12)
         case .image, .link:
             TextField(item.kind == .image ? "Add a caption" : "Why did you save this?", text: $item.text, axis: .vertical)
-                .font(.thought(.body))
+                .font(Font.M.reading)
                 .focused($focus, equals: .body)
         }
     }
 
     private var tags: some View {
-        section("Tags") {
-            FlowLayout(spacing: 8) {
-                ForEach(item.tags, id: \.self) { tag in
-                    let smart = !item.manualTags.contains(tag)
-                    HStack(spacing: 4) {
-                        Text("#" + tag)
-                        Button { removeTag(tag) } label: { Image(systemName: "xmark").font(.caption2.weight(.bold)) }
-                            .buttonStyle(.plain)
-                            .foregroundStyle(.secondary)
-                            .accessibilityLabel("Remove tag \(tag)")
+        FlowLayout(spacing: 8) {
+            ForEach(item.tags, id: \.self) { tag in
+                let smart = !item.manualTags.contains(tag)
+                Button { removeTag(tag) } label: {
+                    HStack(spacing: 5) {
+                        if smart { Image(systemName: "sparkle").imageScale(.small).foregroundStyle(Color.ember) }
+                        Text(tag)
+                        Image(systemName: "xmark").font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
                     }
                     .font(.subheadline)
-                    .padding(.leading, 12).padding(.trailing, 10).padding(.vertical, 7)
-                    .foregroundStyle(smart ? Color.ember : .primary)
-                    .background(smart ? Color.ember.opacity(0.13) : Color.secondary.opacity(0.12), in: .capsule)
-                    .transition(.scale.combined(with: .opacity))
+                    .padding(.horizontal, 12).padding(.vertical, 7)
+                    .background(Color.fill, in: .capsule)
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(tag). Double-tap to remove.")
+                .transition(.scale.combined(with: .opacity))
+            }
+            HStack(spacing: 5) {
+                Image(systemName: "plus").imageScale(.small).foregroundStyle(.secondary)
                 TextField("Add tag", text: $newTag)
-                    .font(.subheadline)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .focused($focus, equals: .tag)
                     .submitLabel(.done)
                     .onSubmit(addTag)
-                    .frame(minWidth: 90)
-                    .padding(.vertical, 7)
+                    .fixedSize()
             }
+            .font(.subheadline)
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .overlay { Capsule().strokeBorder(Color.primary.opacity(0.15), style: StrokeStyle(lineWidth: 1, dash: [3, 3])) }
         }
     }
 
     private var colors: some View {
-        section("Colours") {
-            HStack(spacing: 12) {
-                ForEach(Array(zip(item.colorNames, item.colorHexes)), id: \.0) { name, hex in
+        HStack(spacing: 10) {
+            ForEach(Array(zip(item.colorNames, item.colorHexes)), id: \.0) { name, hex in
+                VStack(spacing: 6) {
                     Circle().fill(Color(hex: hex))
-                        .frame(width: 34, height: 34)
-                        .overlay(Circle().strokeBorder(.white.opacity(0.7), lineWidth: 2))
-                        .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
-                        .accessibilityLabel(name)
+                        .frame(width: 30, height: 30)
+                        .overlay(Circle().strokeBorder(Color.hairline, lineWidth: 1))
+                    Text(name.capitalized).font(.caption2).foregroundStyle(.secondary)
                 }
+                .accessibilityElement(children: .combine)
             }
         }
     }
 
-    private var spacesSection: some View {
-        section("Spaces") {
-            if spaces.isEmpty {
-                Text("Create spaces in the Spaces tab.").font(.subheadline).foregroundStyle(.secondary)
-            } else {
-                FlowLayout(spacing: 8) {
-                    ForEach(spaces) { space in
-                        let on = space.contains(item)
-                        let auto = on && !item.spaceIDs.contains(space.id)
-                        Button {
-                            withAnimation(.snappy) {
-                                if let i = item.spaceIDs.firstIndex(of: space.id) { item.spaceIDs.remove(at: i) }
-                                else if !auto { item.spaceIDs.append(space.id) }
-                            }
-                        } label: {
-                            Label(space.name, systemImage: on ? "checkmark" : space.symbol)
-                                .font(.subheadline.weight(on ? .semibold : .regular))
+    @ViewBuilder private var spacesRow: some View {
+        if spaces.isEmpty {
+            Text("Create spaces in the Spaces tab.").font(.subheadline).foregroundStyle(.secondary)
+        } else {
+            FlowLayout(spacing: 8) {
+                ForEach(spaces) { space in
+                    let on = space.contains(item)
+                    let auto = on && !item.spaceIDs.contains(space.id)
+                    Button {
+                        withAnimation(.snappy) {
+                            if let i = item.spaceIDs.firstIndex(of: space.id) { item.spaceIDs.remove(at: i) }
+                            else if !auto { item.spaceIDs.append(space.id) }
                         }
-                        .buttonStyle(.glass)
-                        .tint(on ? .ember : nil)
-                        .disabled(auto)
+                    } label: {
+                        Chip(title: space.name, symbol: on ? "checkmark" : space.symbol, selected: on)
                     }
+                    .buttonStyle(.plain)
+                    .disabled(auto)
+                    .accessibilityHint(auto ? "Added automatically by the space’s search." : "")
+                    .sensoryFeedback(.selection, trigger: on)
                 }
             }
         }
     }
 
-    private var meta: some View {
+    private var footer: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Saved \(item.created.formatted(date: .long, time: .shortened))")
             if let u = item.urlString { Text(u).lineLimit(2) }
             if let d = item.imageDescription { Text(d) }
             if !item.enriched {
-                Label("Organizing…", systemImage: "sparkles").foregroundStyle(Color.ember)
+                Label("Organizing…", systemImage: "sparkle").foregroundStyle(Color.ember)
             }
         }
         .font(.footnote)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.tertiary)
     }
 
+    /// A titled group, separated from the one above by a hairline.
     private func section<C: View>(_ title: String, @ViewBuilder content: () -> C) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.footnote.weight(.semibold)).foregroundStyle(.secondary).textCase(nil)
+        VStack(alignment: .leading, spacing: 12) {
+            Rectangle().fill(Color.hairline).frame(height: 1).padding(.bottom, 8)
+            SectionLabel(title)
             content()
         }
-        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.card, in: .rect(cornerRadius: 20, style: .continuous))
+        .padding(.top, 26)
     }
 
-    // MARK: actions
+    // MARK: Actions
 
     private func addTag() {
         let t = Tagger.normalize(newTag)
@@ -415,40 +433,48 @@ struct VoicePlayer: View {
     @State private var playback = AudioPlayback()
 
     var body: some View {
-        HStack(spacing: 16) {
-            Button { playback.toggle() } label: {
-                Image(systemName: playback.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .contentTransition(.symbolEffect(.replace))
-                    .frame(width: 60, height: 60)
+        VStack(spacing: 14) {
+            GeometryReader { geo in
+                WaveformView(peaks: item.peaks, progress: playback.progress, bars: 48)
+                    .contentShape(.rect)
+                    .gesture(DragGesture(minimumDistance: 0).onChanged { v in
+                        playback.seek(min(max(v.location.x / geo.size.width, 0), 1))
+                    })
             }
-            .glassEffect(.regular.tint(.ember).interactive(), in: .circle)
-            .accessibilityLabel(playback.isPlaying ? "Pause" : "Play")
-            .sensoryFeedback(.impact(weight: .light), trigger: playback.isPlaying)
-            .disabled(item.audioFile == nil)
+            .frame(height: 56)
+            .accessibilityElement()
+            .accessibilityLabel("Playback position")
+            .accessibilityValue(formatDuration(playback.current))
+            .accessibilityAdjustableAction { dir in
+                let step = 5 / max(item.duration, 1)
+                playback.seek(min(max(playback.progress + (dir == .increment ? step : -step), 0), 1))
+            }
 
-            VStack(alignment: .leading, spacing: 6) {
-                GeometryReader { geo in
-                    WaveformView(peaks: item.peaks, progress: playback.progress, bars: 46)
-                        .contentShape(.rect)
-                        .gesture(DragGesture(minimumDistance: 0).onChanged { v in
-                            playback.seek(min(max(v.location.x / geo.size.width, 0), 1))
-                        })
+            HStack {
+                Text(formatDuration(playback.current))
+                    .frame(width: 54, alignment: .leading)
+                Spacer()
+                Button { playback.toggle() } label: {
+                    Image(systemName: playback.isPlaying ? "pause.fill" : "play.fill")
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .contentTransition(.symbolEffect(.replace))
+                        .frame(width: 58, height: 58)
+                        .background(LinearGradient(colors: [.emberLight, .emberDeep], startPoint: .top, endPoint: .bottom), in: .circle)
                 }
-                .frame(height: 44)
-                HStack {
-                    Text(formatDuration(playback.current))
-                    Spacer()
-                    Text(formatDuration(item.duration))
-                }
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .buttonStyle(CardPressStyle())
+                .accessibilityLabel(playback.isPlaying ? "Pause" : "Play")
+                .sensoryFeedback(.impact(weight: .light), trigger: playback.isPlaying)
+                .disabled(item.audioFile == nil)
+                Spacer()
+                Text("-" + formatDuration(max(0, item.duration - playback.current)))
+                    .frame(width: 54, alignment: .trailing)
             }
+            .font(.caption.weight(.medium).monospacedDigit())
+            .foregroundStyle(.secondary)
         }
-        .padding(16)
-        .background(Color.card, in: .rect(cornerRadius: 24, style: .continuous))
-        .cardShadow()
+        .padding(18)
+        .cardSurface(.paper)
         .onAppear { if let f = item.audioFile { playback.load(Media.url(f)) } }
         .onDisappear { playback.pause() }
     }

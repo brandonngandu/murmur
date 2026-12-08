@@ -1,7 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// One forgotten card at a time. Swipe right to keep, left to let go.
+/// One forgotten card at a time. Swipe right to keep it close, left to see it again another day.
+/// Nothing is ever deleted by a swipe: that would be too easy to do by accident.
 struct SerendipityView: View {
     @Query(sort: \Item.created) private var items: [Item]
     @Environment(\.modelContext) private var context
@@ -21,7 +22,7 @@ struct SerendipityView: View {
         NavigationStack(path: $path) {
             VStack(spacing: 0) {
                 Text(current == nil ? " " : "\(deck.count) to revisit")
-                    .font(.subheadline)
+                    .font(Font.M.caption)
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
                     .padding(.bottom, 12)
@@ -36,6 +37,7 @@ struct SerendipityView: View {
                     }
                     if let current {
                         ItemCard(item: current, large: true)
+                            .contextMenu { ItemMenu(item: current) }
                             .matchedTransitionSource(id: current.id, in: zoom)
                             .overlay(alignment: .topLeading) { stamp }
                             .offset(x: drag.width + leaving, y: drag.height * 0.25)
@@ -77,9 +79,9 @@ struct SerendipityView: View {
     @ViewBuilder private var stamp: some View {
         let x: CGFloat = drag.width
         if abs(x) > 24 {
-            Label(x > 0 ? "Keep" : "Let go", systemImage: x > 0 ? "checkmark" : "xmark")
-                .font(.headline)
-                .foregroundStyle(x > 0 ? Color.ember : .secondary)
+            Label(x > 0 ? "Keep" : "Not now", systemImage: x > 0 ? "heart.fill" : "clock.arrow.circlepath")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(x > 0 ? Color.ember : Color.secondary)
                 .padding(.horizontal, 14).padding(.vertical, 8)
                 .glassEffect(.regular, in: .capsule)
                 .padding(14)
@@ -102,22 +104,25 @@ struct SerendipityView: View {
         GlassEffectContainer(spacing: 24) {
             HStack(spacing: 24) {
                 Button { decide(keep: false) } label: {
-                    Image(systemName: "xmark").font(.title2.weight(.semibold)).frame(width: 64, height: 64)
+                    Image(systemName: "clock.arrow.circlepath").font(.title3.weight(.semibold)).frame(width: 64, height: 64)
                 }
+                .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .glassEffectID("let", in: glass)
-                .accessibilityLabel("Let go")
+                .accessibilityLabel("Not now")
 
                 Button { if let c = current { path = [c] } } label: {
-                    Image(systemName: "arrow.up.left.and.arrow.down.right").font(.title3.weight(.semibold)).frame(width: 54, height: 54)
+                    Image(systemName: "arrow.up.left.and.arrow.down.right").font(.body.weight(.semibold)).frame(width: 50, height: 50)
                 }
+                .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .glassEffectID("open", in: glass)
                 .accessibilityLabel("Open")
 
                 Button { decide(keep: true) } label: {
-                    Image(systemName: "checkmark").font(.title2.weight(.bold)).foregroundStyle(.white).frame(width: 64, height: 64)
+                    Image(systemName: "heart.fill").font(.title3.weight(.semibold)).foregroundStyle(.white).frame(width: 64, height: 64)
                 }
+                .buttonStyle(.plain)
                 .glassEffect(.regular.tint(.ember).interactive(), in: .circle)
                 .glassEffectID("keep", in: glass)
                 .accessibilityLabel("Keep")
@@ -131,12 +136,8 @@ struct SerendipityView: View {
         withAnimation(.easeIn(duration: 0.28)) { leaving = keep ? 520 : -520 }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(0.26))
-            if keep {
-                item.seenAt = .now
-            } else {
-                Actions.delete(item, in: context)
-                app.say("Let go")
-            }
+            // Keep: rest for a week. Not now: come back in a couple of days.
+            item.seenAt = keep ? .now : .now.addingTimeInterval(-5 * 86400)
             try? context.save()
             drag = .zero
             leaving = 0

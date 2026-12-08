@@ -31,6 +31,10 @@ struct AddView: View {
                     }
                     .pickerStyle(.segmented)
 
+                    if kind != .image {
+                        HStack { Spacer(); paste }
+                    }
+
                     Group {
                         switch kind {
                         case .note: noteFields
@@ -45,12 +49,13 @@ struct AddView: View {
                         Label("Important", systemImage: "star")
                     }
                     .tint(.ember)
-                    .padding(.top, 4)
+                    .padding(.horizontal, 18).padding(.vertical, 12)
+                    .cardSurface(.card)
                 }
                 .padding(20)
             }
             .background(Color.canvas)
-            .navigationTitle("Add to Mind")
+            .navigationTitle("Add to your mind")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -59,24 +64,6 @@ struct AddView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm) { save() }
                         .disabled(!canSave)
-                }
-                ToolbarItem(placement: .topBarLeading) {
-                    PasteButton(payloadType: String.self) { strings in
-                        guard let s = strings.first?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return }
-                        Task { @MainActor in
-                            if let u = URL(string: s), u.scheme?.hasPrefix("http") == true {
-                                withAnimation(.snappy) { kind = .link }
-                                link = s
-                            } else if kind == .quote {
-                                text = s
-                            } else {
-                                withAnimation(.snappy) { kind = .note }
-                                text = s
-                            }
-                        }
-                    }
-                    .labelStyle(.iconOnly)
-                    .buttonBorderShape(.circle)
                 }
             }
             .onAppear { focused = true }
@@ -92,27 +79,47 @@ struct AddView: View {
         }
     }
 
+    private var paste: some View {
+                    PasteButton(payloadType: String.self) { strings in
+                        guard let s = strings.first?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return }
+                        Task { @MainActor in
+                            if let u = URL(string: s), u.scheme?.hasPrefix("http") == true {
+                                withAnimation(.snappy) { kind = .link }
+                                link = s
+                            } else if kind == .quote {
+                                text = s
+                            } else {
+                                withAnimation(.snappy) { kind = .note }
+                                text = s
+                            }
+                        }
+                    }
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.small)
+                    .tint(.secondary)
+    }
+
     // MARK: fields
 
     private var noteFields: some View {
         VStack(alignment: .leading, spacing: 12) {
             TextField("Title", text: $title)
-                .font(.thought(.title, weight: .semibold))
+                .font(Font.M.title)
             TextField("Start writing…", text: $text, axis: .vertical)
-                .font(.thought(.title3))
+                .font(.system(.title3, design: .serif))
+                .lineSpacing(4)
                 .lineLimit(8...)
                 .focused($focused)
             Button {
                 text += (text.isEmpty || text.hasSuffix("\n") ? "" : "\n") + "☐ "
                 focused = true
             } label: {
-                Label("Checklist item", systemImage: "checklist")
+                Chip(title: "Checklist item", symbol: "checklist")
             }
-            .buttonStyle(.glass)
+            .buttonStyle(.plain)
         }
         .padding(18)
-        .background(Color.paper, in: .rect(cornerRadius: 22, style: .continuous))
-        .cardShadow()
+        .cardSurface(.paper)
     }
 
     private var linkFields: some View {
@@ -125,20 +132,22 @@ struct AddView: View {
                 .focused($focused)
             Divider()
             TextField("Why are you saving it? (optional)", text: $text, axis: .vertical)
-                .font(.thought(.body))
+                .font(Font.M.reading)
             Text("Murmur fetches the title and preview for you.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(.tertiary)
         }
         .padding(18)
-        .background(Color.card, in: .rect(cornerRadius: 22, style: .continuous))
-        .cardShadow()
+        .cardSurface(.card)
     }
 
     private var quoteFields: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Image(systemName: "quote.opening").font(.largeTitle.weight(.bold)).foregroundStyle(Color.ember)
+            Text("“")
+                .font(.system(size: 56, design: .serif))
+                .foregroundStyle(Color.ember)
+                .frame(height: 30, alignment: .top)
             TextField("The words worth keeping", text: $text, axis: .vertical)
-                .font(.thought(.title2))
+                .font(.system(.title2, design: .serif).italic())
                 .lineLimit(3...)
                 .focused($focused)
             TextField("Who said it, or where it’s from", text: $source)
@@ -146,8 +155,7 @@ struct AddView: View {
                 .foregroundStyle(.secondary)
         }
         .padding(18)
-        .background(Color.card, in: .rect(cornerRadius: 22, style: .continuous))
-        .cardShadow()
+        .cardSurface(.card)
     }
 
     private var imageFields: some View {
@@ -156,24 +164,24 @@ struct AddView: View {
                 ZStack {
                     if let image {
                         Image(uiImage: image).resizable().scaledToFit()
-                            .clipShape(.rect(cornerRadius: 22, style: .continuous))
+                            .clipShape(.cardShape)
                             .transition(.scale(scale: 0.9).combined(with: .opacity))
                     } else {
                         VStack(spacing: 10) {
-                            Image(systemName: "photo.on.rectangle.angled").font(.system(size: 40))
-                            Text("Choose a photo or screenshot").font(.headline)
+                            Image(systemName: "photo.on.rectangle.angled").font(.system(size: 34, weight: .light))
+                            Text("Choose a photo or screenshot").font(.subheadline.weight(.semibold))
                         }
                         .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, minHeight: 220)
-                        .background(Color.card, in: .rect(cornerRadius: 22, style: .continuous))
+                        .frame(maxWidth: .infinity, minHeight: 240)
+                        .cardSurface(.card)
                     }
                 }
             }
             .buttonStyle(.plain)
             TextField("Caption (optional)", text: $title)
-                .font(.thought(.body))
-                .padding(14)
-                .background(Color.card, in: .rect(cornerRadius: 16, style: .continuous))
+                .font(Font.M.reading)
+                .padding(16)
+                .cardSurface(.card)
         }
     }
 

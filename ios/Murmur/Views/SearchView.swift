@@ -13,6 +13,8 @@ struct SearchView: View {
     @Query private var spaces: [Space]
     @State private var text = ""
     @State private var tokens: [SearchToken] = []
+    @FocusState private var searchFocused: Bool
+    @Environment(AppModel.self) private var app
     @Namespace private var zoom
 
     private var fullQuery: String { (tokens.map(\.query) + [text]).joined(separator: " ") }
@@ -25,14 +27,14 @@ struct SearchView: View {
         NavigationStack {
             ScrollView {
                 if tokens.isEmpty && text.isEmpty {
-                    suggestions.padding(.horizontal, 20).padding(.top, 8)
+                    suggestions.padding(.horizontal, Metric.margin + 4).padding(.top, 8)
                 } else if results.isEmpty {
                     ContentUnavailableView.search(text: text.isEmpty ? tokens.map(\.label).joined(separator: ", ") : text)
                         .padding(.top, 60)
                 } else {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("\(results.count) \(results.count == 1 ? "card" : "cards")")
-                            .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 20)
+                            .font(Font.M.caption).foregroundStyle(.secondary).padding(.horizontal, Metric.margin + 4)
                         MasonryGrid(items: results, ns: zoom)
                     }
                     .padding(.top, 4)
@@ -40,8 +42,14 @@ struct SearchView: View {
             }
             .background(Color.canvas)
             .navigationTitle("Search")
-            .searchable(text: $text, tokens: $tokens, prompt: "Search your mind") { token in
+            .searchable(text: $text, tokens: $tokens, prompt: "Search my mind") { token in
                 Label(token.label, systemImage: token.symbol)
+            }
+            .searchFocused($searchFocused)
+            .onChange(of: app.focusSearch, initial: true) { _, want in
+                guard want else { return }
+                app.focusSearch = false
+                Task { try? await Task.sleep(for: .seconds(0.35)); searchFocused = true }
             }
             .navigationDestination(for: Item.self) { item in
                 DetailView(item: item).navigationTransition(.zoom(sourceID: item.id, in: zoom))
@@ -75,14 +83,13 @@ struct SearchView: View {
             }
             if !colors.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Colours").font(.headline)
+                    SectionLabel("Colours")
                     HStack(spacing: 12) {
                         ForEach(ColorNamer.order.filter(colors.contains), id: \.self) { c in
                             Button { add(SearchToken(query: "color:\(c)", label: c.capitalized, symbol: "circle.fill")) } label: {
                                 Circle().fill(Color(hex: ColorNamer.palette[c] ?? 0))
-                                    .frame(width: 36, height: 36)
-                                    .overlay(Circle().strokeBorder(.white.opacity(0.8), lineWidth: 2))
-                                    .shadow(color: .black.opacity(0.15), radius: 3, y: 1)
+                                    .frame(width: 32, height: 32)
+                                    .overlay(Circle().strokeBorder(Color.hairline, lineWidth: 1))
                             }
                             .accessibilityLabel(c)
                         }
@@ -95,23 +102,23 @@ struct SearchView: View {
                 }
             }
             Text("Search reads titles, transcripts, notes, summaries, link pages and the text inside your photos.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(.tertiary)
         }
         .padding(.bottom, 40)
     }
 
     private func group<C: View>(_ title: String, @ViewBuilder content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.headline)
+            SectionLabel(title)
             FlowLayout(spacing: 8) { content() }
         }
     }
 
     private func chip(_ t: SearchToken) -> some View {
         Button { add(t) } label: {
-            Label(t.label, systemImage: t.symbol).font(.subheadline)
+            Chip(title: t.label, symbol: t.symbol)
         }
-        .buttonStyle(.glass)
+        .buttonStyle(.plain)
     }
 
     private func add(_ t: SearchToken) {

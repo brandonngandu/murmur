@@ -17,9 +17,10 @@ struct SpacesView: View {
                     Text("Spaces fill themselves. Give one a search like #recipe or type:video, and matching cards gather there.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                        .padding(.horizontal, 20)
+                        .lineSpacing(2)
+                        .padding(.horizontal, Metric.margin + 4)
 
-                    LazyVGrid(columns: columns, spacing: 22) {
+                    LazyVGrid(columns: columns, spacing: 24) {
                         ForEach(spaces) { space in
                             NavigationLink(value: space) {
                                 SpaceTile(space: space, items: items.filter { space.contains($0) })
@@ -33,8 +34,9 @@ struct SpacesView: View {
                         Button { creating = true } label: { NewSpaceTile() }
                             .buttonStyle(CardPressStyle())
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Metric.margin)
                 }
+                .padding(.top, 4)
                 .padding(.bottom, 30)
             }
             .background(Color.canvas)
@@ -65,31 +67,32 @@ struct SpaceTile: View {
                 GridRow { cell(shown, 0); cell(shown, 1) }
                 GridRow { cell(shown, 2); cell(shown, 3) }
             }
-            .padding(3)
+            .padding(4)
             .aspectRatio(1, contentMode: .fit)
-            .background(Color.card)
-            .clipShape(.rect(cornerRadius: 22, style: .continuous))
-            .cardShadow()
+            .cardSurface(.card)
 
-            HStack(spacing: 6) {
-                Image(systemName: space.symbol).foregroundStyle(Color.ember)
-                Text(space.name).font(.thought(.headline, weight: .semibold)).lineLimit(1)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Image(systemName: space.symbol).font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                    Text(space.name).font(Font.M.cardTitle).lineLimit(1)
+                }
+                Text("\(items.count) \(items.count == 1 ? "card" : "cards")\(space.query.isEmpty ? "" : "  ·  Smart")")
+                    .font(Font.M.caption).foregroundStyle(.secondary)
             }
-            Text("\(items.count) \(items.count == 1 ? "card" : "cards")\(space.query.isEmpty ? "" : " · Smart")")
-                .font(.caption).foregroundStyle(.secondary)
+            .padding(.horizontal, 4)
         }
     }
 
     @ViewBuilder private func cell(_ shown: [Item], _ i: Int) -> some View {
         let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
         ZStack {
-            Color.secondary.opacity(0.08)
+            Color.fill.opacity(0.6)
             if i < shown.count {
                 let it = shown[i]
                 if it.imageFile != nil {
                     StoredImage(name: it.imageFile, aspect: 1)
                 } else if it.kind == .voice {
-                    WaveformView(peaks: it.peaks, bars: 10).padding(10)
+                    WaveformView(peaks: it.peaks, bars: 10, tint: .ember).padding(12)
                 } else {
                     Text(it.displayTitle)
                         .font(.thought(.caption))
@@ -106,13 +109,15 @@ struct SpaceTile: View {
 struct NewSpaceTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
-                .foregroundStyle(.tertiary)
+            RoundedRectangle.cardShape
+                .strokeBorder(Color.primary.opacity(0.16), style: StrokeStyle(lineWidth: 1, dash: [5, 5]))
                 .aspectRatio(1, contentMode: .fit)
-                .overlay { Image(systemName: "plus").font(.system(size: 30, weight: .light)).foregroundStyle(.secondary) }
-            Text("New Space").font(.thought(.headline, weight: .semibold))
-            Text("Smart or hand-picked").font(.caption).foregroundStyle(.secondary)
+                .overlay { Image(systemName: "plus").font(.system(size: 26, weight: .light)).foregroundStyle(.secondary) }
+            VStack(alignment: .leading, spacing: 2) {
+                Text("New Space").font(Font.M.cardTitle)
+                Text("Smart or hand-picked").font(Font.M.caption).foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 4)
         }
     }
 }
@@ -174,7 +179,7 @@ struct SpaceEditor: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Name", text: $name).font(.thought(.title3, weight: .semibold))
+                    TextField("Name", text: $name).font(.system(.title3, design: .serif, weight: .semibold))
                     TextField("Fill with a search, e.g. #recipe", text: $query)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                 } footer: {
@@ -186,8 +191,8 @@ struct SpaceEditor: View {
                         ForEach(symbols, id: \.self) { s in
                             Button { symbol = s } label: {
                                 Image(systemName: s).font(.title3).frame(width: 44, height: 44)
-                                    .foregroundStyle(symbol == s ? .white : .primary)
-                                    .background(symbol == s ? Color.ember : Color.secondary.opacity(0.1), in: .circle)
+                                    .foregroundStyle(symbol == s ? Color(uiColor: .systemBackground) : Color.primary)
+                                    .background(symbol == s ? Color.ink : Color.fill, in: .circle)
                             }
                             .buttonStyle(.plain)
                             .sensoryFeedback(.selection, trigger: symbol)

@@ -8,6 +8,8 @@ struct MurmurApp: App {
         catch { fatalError("Could not open Murmur's library: \(error)") }
     }()
 
+    init() { Appearance.apply() }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -37,10 +39,13 @@ final class AppModel {
     var showRecorder = false
     var showAdd = false
     var showSettings = false
+    var focusSearch = false
     var revealed = false
     var toast: String?
+    var toastSymbol = "checkmark.circle.fill"
 
-    func say(_ s: String) {
+    func say(_ s: String, symbol: String = "checkmark.circle.fill") {
+        toastSymbol = symbol
         withAnimation(.murmur) { toast = s }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(2.2))
@@ -76,9 +81,10 @@ struct RootView: View {
         }
         .overlay(alignment: .top) {
             if let t = app.toast {
-                Text(t)
-                    .font(.subheadline.weight(.medium))
-                    .padding(.horizontal, 18).padding(.vertical, 11)
+                Label(t, systemImage: app.toastSymbol)
+                    .font(.subheadline.weight(.semibold))
+                    .labelStyle(ToastLabelStyle())
+                    .padding(.horizontal, 16).padding(.vertical, 11)
                     .glassEffect(.regular, in: .capsule)
                     .padding(.top, 6)
                     .transition(.move(edge: .top).combined(with: .opacity))
@@ -102,35 +108,54 @@ struct RootView: View {
     }
 }
 
-/// The glass bar above the tab bar: one tap to start talking.
+/// The glass bar above the tab bar. Voice is one tap away from anywhere; everything else is the plus.
 struct RecordAccessory: View {
     @Environment(AppModel.self) private var app
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
 
     var body: some View {
-        Button {
-            app.showRecorder = true
-        } label: {
-            HStack(spacing: 10) {
-                Image(systemName: "mic.fill")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 30, height: 30)
-                    .background(LinearGradient(colors: [.emberLight, .emberDeep], startPoint: .top, endPoint: .bottom), in: .circle)
-                if placement != .inline {
-                    Text("Record a thought")
-                        .font(.subheadline.weight(.semibold))
+        HStack(spacing: 12) {
+            Button {
+                app.showRecorder = true
+            } label: {
+                HStack(spacing: 11) {
+                    Image(systemName: "mic.fill")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 30, height: 30)
+                        .background(LinearGradient(colors: [.emberLight, .emberDeep], startPoint: .top, endPoint: .bottom), in: .circle)
+                    if placement != .inline {
+                        Text("New voice note")
+                            .font(.subheadline.weight(.semibold))
+                    }
                     Spacer(minLength: 0)
-                    Image(systemName: "waveform")
-                        .foregroundStyle(Color.ember)
-                        .symbolEffect(.variableColor.iterative.reversing, options: .repeat(.periodic(delay: 2.5)))
                 }
+                .contentShape(.rect)
             }
-            .padding(.horizontal, 6)
-            .contentShape(.rect)
+            .buttonStyle(.plain)
+            .accessibilityLabel("New voice note")
+
+            if placement != .inline {
+                Button { app.showAdd = true } label: {
+                    Image(systemName: "plus")
+                        .font(.system(size: 16, weight: .semibold))
+                        .frame(width: 34, height: 34)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Add a note, link, quote or photo")
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Record a voice note")
+        .padding(.horizontal, 6)
         .sensoryFeedback(.impact(weight: .medium), trigger: app.showRecorder) { _, new in new }
+    }
+}
+
+private struct ToastLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 7) {
+            configuration.icon.foregroundStyle(Color.ember)
+            configuration.title
+        }
     }
 }

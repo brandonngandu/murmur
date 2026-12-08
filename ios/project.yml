@@ -39,3 +39,4 @@ targets:
         NSSpeechRecognitionUsageDescription: Murmur turns your voice notes into text so you can read and search them.
         ITSAppUsesNonExemptEncryption: false
         UIUserInterfaceStyle: Automatic
+        UIBackgroundModes: [audio]
