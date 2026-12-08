@@ -1,0 +1,41 @@
+name: Murmur
+options:
+  bundleIdPrefix: com.brandonngandu
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_TEAM: "$(MURMUR_TEAM_ID)"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Murmur:
+    type: application
+    platform: iOS
+    sources: [Murmur]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brandonngandu.murmur
+        PRODUCT_NAME: Murmur
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+    info:
+      path: Murmur/Info.plist
+      properties:
+        CFBundleDisplayName: Murmur
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSMicrophoneUsageDescription: Murmur records your voice notes.
+        NSSpeechRecognitionUsageDescription: Murmur turns your voice notes into text so you can read and search them.
+        ITSAppUsesNonExemptEncryption: false
+        UIUserInterfaceStyle: Automatic
