@@ -16,7 +16,12 @@ enum DemoData {
         v.text = "Don’t forget to call the dentist before Friday to move the cleaning, and ask about the bill from last time."
         v.summary = "Reschedule the dental cleaning and ask about last visit’s bill."
         v.duration = 14
-        v.peaks = (0..<60).map { i in Float(0.25 + 0.6 * abs(sin(Double(i) * 0.45)) * (0.6 + 0.4 * cos(Double(i) * 0.13))) }
+        v.peaks = (0..<60).map { (i: Int) -> Float in
+            let t = Double(i)
+            let wave: Double = abs(sin(t * 0.45))
+            let env: Double = 0.6 + 0.4 * cos(t * 0.13)
+            return Float(0.25 + 0.6 * wave * env)
+        }
         v.starred = true
         v.created = ago(0.5)
 
@@ -52,7 +57,10 @@ enum DemoData {
         v2.text = "Idea for the app: a weekly digest that plays back the three most important things I said."
         v2.title = "Idea for the app: a weekly digest…"
         v2.duration = 9
-        v2.peaks = (0..<60).map { i in Float(0.2 + 0.7 * abs(sin(Double(i) * 0.8 + 1))) }
+        v2.peaks = (0..<60).map { (i: Int) -> Float in
+            let wave: Double = abs(sin(Double(i) * 0.8 + 1))
+            return Float(0.2 + 0.7 * wave)
+        }
         v2.created = ago(50)
 
         let article = Item(kind: .link)
