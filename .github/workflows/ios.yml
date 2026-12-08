@@ -41,7 +41,7 @@ jobs:
           set -o pipefail
           xcodebuild -project Murmur.xcodeproj -scheme Murmur -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build -continueBuildingAfterErrors CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
             OTHER_SWIFT_FLAGS="-continue-building-after-errors" build 2>&1 | tee build.log | grep -E "error:|warning: .*deprecated|BUILD" || true
           grep -q "BUILD SUCCEEDED" build.log || { grep -E "error:" build.log | sort -u | head -150; exit 1; }
 
