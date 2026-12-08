@@ -1,0 +1,13 @@
+name: Runner probe
+on:
+  push:
+    branches: [ios-app]
+    paths: ['.github/workflows/probe.yml']
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps: [{ run: echo linux ok }]
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps: [{ run: "sw_vers; ls /Applications | grep Xcode" }]
