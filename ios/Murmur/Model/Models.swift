@@ -113,9 +113,12 @@ final class Item {
 
     /// Everything search looks through.
     var haystack: String {
-        ([kindRaw, subRaw ?? "", title, text, summary ?? "", note, source ?? "", urlString ?? "", siteName ?? "",
-          recognizedText ?? "", imageDescription ?? "", price ?? ""] + tags + colorNames)
-            .joined(separator: " ").lowercased()
+        var parts: [String] = [kindRaw, title, text, note]
+        let optionals: [String?] = [subRaw, summary, source, urlString, siteName, recognizedText, imageDescription, price]
+        for o in optionals { if let o { parts.append(o) } }
+        parts.append(contentsOf: tags)
+        parts.append(contentsOf: colorNames)
+        return parts.joined(separator: " ").lowercased()
     }
 }
 
