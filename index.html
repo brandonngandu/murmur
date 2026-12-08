@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Murmur</title>
+<meta name="theme-color" content="#eeede9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101011" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Murmur">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="topbar">
+    <button class="icon" id="btnBack" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="crumb" id="crumb"></div>
+    <button class="icon" id="btnSettings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="searchwrap" id="searchwrap">
+    <input id="q" type="search" placeholder="Search your mind…" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="Search">
+    <button class="clear" id="qClear" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="filters" id="filters" hidden></div>
+</header>
+
+<main id="main">
+  <!-- Mind / Space grid -->
+  <section id="vMind" class="view">
+    <div class="spacehead" id="spaceHead" hidden></div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+  </section>
+
+  <!-- Spaces -->
+  <section id="vSpaces" class="view" hidden>
+    <h1 class="vt">Spaces</h1>
+    <p class="vsub">Spaces fill themselves. Give one a search, like <b>#recipe</b> or <b>type:video</b>, and everything that matches lands there. You can add cards by hand too.</p>
+    <div id="spaceGrid" class="spacegrid"></div>
+  </section>
+
+  <!-- Serendipity -->
+  <section id="vSer" class="view" hidden>
+    <h1 class="vt">Serendipity</h1>
+    <p class="vsub" id="serSub">Things you saved and may have forgotten. Keep what still matters, let go of what doesn’t.</p>
+    <div class="serstage" id="serStage"></div>
+    <div class="seracts" id="serActs">
+      <button class="round let" id="serLet" aria-label="Let go"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="round open" id="serOpen" aria-label="Open"><svg viewBox="0 0 24 24"><path d="M4 12s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+      <button class="round keep" id="serKeep" aria-label="Keep"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+  <button class="tab on" data-view="mind"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/></svg><span>Mind</span></button>
+  <button class="tab" data-view="spaces"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5M4 16.5 12 20l8-3.5"/></svg><span>Spaces</span></button>
+  <button class="rec" id="btnRec" aria-label="Record voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+  <button class="tab" data-view="ser"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span>Serendipity</span></button>
+  <button class="tab" id="btnAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add</span></button>
+</nav>
+
+<!-- Recorder -->
+<div class="sheet" id="recSheet" hidden>
+  <div class="sheet-card rec-card">
+    <div class="rec-time" id="recTime">0:00</div>
+    <canvas id="wave" width="600" height="120"></canvas>
+    <div class="live" id="live" aria-live="polite"></div>
+    <label class="toggle"><input type="checkbox" id="recStar"> Mark as important</label>
+    <div class="rec-actions">
+      <button class="ghost" id="recCancel">Discard</button>
+      <button class="stop" id="recStop" aria-label="Stop and save"><span></span></button>
+      <button class="ghost" id="recPause">Pause</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add -->
+<div class="sheet" id="addSheet" hidden>
+  <form class="sheet-card" id="addForm" novalidate>
+    <div class="addhead">
+      <div class="seg" id="addKind">
+        <button type="button" data-k="note" class="on">Note</button>
+        <button type="button" data-k="link">Link</button>
+        <button type="button" data-k="quote">Quote</button>
+        <button type="button" data-k="image">Image</button>
+      </div>
+      <button type="button" class="ghost sm" id="btnPaste">Paste</button>
+    </div>
+    <input id="addUrl" type="url" inputmode="url" autocapitalize="off" placeholder="Paste a link — https://…" hidden>
+    <label class="drop" id="addDrop" hidden>
+      <input id="addFile" type="file" accept="image/*" hidden>
+      <img id="addPreview" alt="">
+      <span id="addDropText">Choose a photo or screenshot</span>
+    </label>
+    <input id="addTitle" class="serif-in" placeholder="Title">
+    <div class="rt-bar" id="addBar">
+      <button type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>
+      <button type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button>
+      <button type="button" data-cmd="h3" aria-label="Heading">H</button>
+      <button type="button" data-cmd="ul" aria-label="Bulleted list">•</button>
+      <button type="button" data-cmd="check" aria-label="Checklist">☐</button>
+    </div>
+    <div id="addEditor" class="rt" contenteditable="true" data-ph="Start writing…"></div>
+    <textarea id="addText" rows="4" placeholder="The quote" hidden></textarea>
+    <input id="addSource" placeholder="Who said it, or where it’s from" hidden>
+    <input id="addTags" placeholder="Tags, comma separated (optional)">
+    <label class="toggle"><input type="checkbox" id="addStar"> Mark as important</label>
+    <div class="sheet-actions">
+      <button type="button" class="ghost" data-close>Cancel</button>
+      <button type="submit" class="primary">Save to mind</button>
+    </div>
+  </form>
+</div>
+
+<!-- Detail -->
+<div class="detailwrap" id="detailWrap" hidden>
+  <div class="dbar">
+    <button class="icon" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="dbar-r">
+      <button class="icon" data-act="star" aria-label="Important" id="dStarBtn"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button>
+      <button class="icon" data-act="done" aria-label="Mark done" id="dDoneBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg></button>
+      <button class="icon" data-act="share" aria-label="Share or copy"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7.5h14V12"/></svg></button>
+      <button class="icon danger" data-act="delete" aria-label="Delete"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg></button>
+    </div>
+  </div>
+  <div class="detail" id="detail"></div>
+</div>
+
+<!-- Space editor -->
+<div class="sheet" id="spaceSheet" hidden>
+  <form class="sheet-card" id="spaceForm" novalidate>
+    <h2 id="spaceFormTitle">New space</h2>
+    <input id="spaceName" class="serif-in" placeholder="Name it — e.g. Recipes" required>
+    <input id="spaceQuery" placeholder="Fill it with — e.g. #recipe or type:image color:green" autocapitalize="off">
+    <p class="sub" id="spaceCount">Leave the search empty to add cards by hand.</p>
+    <div class="chiprow" id="spaceIdeas"></div>
+    <div class="sheet-actions">
+      <button type="button" class="ghost danger" id="spaceDelete" hidden>Delete space</button>
+      <button type="button" class="ghost" data-close>Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</div>
+
+<!-- Settings -->
+<div class="sheet" id="setSheet" hidden>
+  <div class="sheet-card">
+    <h2>AI organizing</h2>
+    <p class="sub">Add your own Claude API key and every save gets a clear title, a TL;DR, smart tags, and, for images, the text and objects in the picture, so search finds them. Without a key, Murmur still tags things on your phone. The key is stored only on this phone and sent only to Anthropic. Get one at console.anthropic.com.</p>
+    <div class="keyrow">
+      <input id="aiKey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="primary" id="aiSave">Save</button>
+    </div>
+    <p class="sub" id="aiStatus"></p>
+    <div class="sheet-actions left"><button class="ghost" id="aiAll" hidden>Organize everything now</button><button class="ghost" id="aiRemove" hidden>Remove key</button></div>
+
+    <h2>Options</h2>
+    <label class="toggle"><input type="checkbox" id="optPreview"> Fetch link previews (sends the link to microlink.io)</label>
+    <label class="toggle"><input type="checkbox" id="optSR"> Live transcription while recording</label>
+
+    <h2>Search tips</h2>
+    <p class="sub"><b>#tag</b> · <b>type:</b>voice, note, link, image, quote, video, product, article · <b>color:</b>red, blue… · <b>site:</b>youtube · <b>is:</b>important, done, open · <b>today</b>, <b>week</b>, <b>month</b>. Mix them freely.</p>
+
+    <h2>Backup</h2>
+    <p class="sub">Everything lives only on this phone. Export a backup now and then. Your API key isn’t included.</p>
+    <div class="sheet-actions left">
+      <button class="ghost" id="btnExport">Export backup</button>
+      <label class="ghost filebtn">Import backup<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+    </div>
+    <p class="sub" id="storageInfo"></p>
+    <div class="sheet-actions"><button class="primary" data-close>Done</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden><span id="toastText"></span><button id="toastUndo">Undo</button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
