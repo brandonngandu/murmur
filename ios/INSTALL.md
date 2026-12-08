@@ -28,6 +28,12 @@ It takes about 15 minutes the first time. After that, updating takes about a min
    "Developer App" and tap **Trust**.
 8. Open **Murmur** from your home screen. 🎉
 
+## Skip the cable next time (optional)
+Pair once over a cable, then everything works over Wi-Fi:
+open **iTunes** with the iPhone plugged in, click the small phone icon, tick
+**Sync with this iPhone over Wi-Fi**, click **Apply**, and unplug. When the PC and iPhone are
+on the same Wi-Fi, Sideloadly lists the iPhone with a Wi-Fi symbol.
+
 ## Good to know
 - **The app stops opening after 7 days** (Apple's rule for free accounts). Your notes are kept.
   To renew, plug in and click Start in Sideloadly again (steps 5–6).
