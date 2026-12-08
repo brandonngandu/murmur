@@ -110,7 +110,7 @@ struct SpaceTile: View {
                 if it.imageFile != nil {
                     StoredImage(name: it.imageFile, aspect: 1)
                 } else if it.kind == .voice {
-                    WaveformView(peaks: it.peaks, bars: 10, tint: .ember).padding(12)
+                    WaveformView(peaks: it.peaks, bars: 9, tint: Color.ember.opacity(0.5)).padding(.horizontal, 16).padding(.vertical, 22)
                 } else {
                     Text(it.displayTitle)
                         .font(.thought(.caption))
