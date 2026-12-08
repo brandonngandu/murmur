@@ -1,0 +1,870 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -project Murmur.xcodeproj -scheme Murmur -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO OTHER_SWIFT_FLAGS=-continue-building-after-errors build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    OTHER_SWIFT_FLAGS = -continue-building-after-errors
+    SDKROOT = iphonesimulator26.2
+
+2026-12-08 21:01:05.120 xcodebuild[2230:10238] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Murmur' in project 'Murmur' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/murmur/murmur/ios/Murmur/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 33793461cfeea37f5b98b275803993b1
+Build description path: /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/XCBuildData/33793461cfeea37f5b98b275803993b1.xcbuilddata
+CreateBuildDirectory /Users/runner/work/murmur/murmur/ios/build/Build/Products
+    cd /Users/runner/work/murmur/murmur/ios/Murmur.xcodeproj
+    builtin-create-build-directory /Users/runner/work/murmur/murmur/ios/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex
+    cd /Users/runner/work/murmur/murmur/ios/Murmur.xcodeproj
+    builtin-create-build-directory /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /Users/runner/work/murmur/murmur/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+    cd /Users/runner/work/murmur/murmur/ios/Murmur.xcodeproj
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /Users/runner/work/murmur/murmur/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/murmur/murmur/ios/Murmur.xcodeproj
+    builtin-create-build-directory /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/murmur/murmur/ios/Murmur.xcodeproj
+    builtin-create-build-directory /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur-1d57bbe91edca00d5c5c4efdac7e190d-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/murmur/murmur/ios/Murmur.xcodeproj
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur-1d57bbe91edca00d5c5c4efdac7e190d-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/murmur/murmur/ios/Murmur.xcodeproj
+    builtin-create-build-directory /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/murmur/murmur/ios/Murmur.xcodeproj
+    builtin-create-build-directory /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur_const_extract_protocols.json (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.SwiftFileList (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.SwiftConstValuesFileList (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.LinkFileList (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-OutputFileMap.json (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur_const_extract_protocols.json (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.SwiftFileList (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.SwiftConstValuesFileList (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.LinkFileList (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-OutputFileMap.json (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur.hmap (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur.hmap
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur.DependencyStaticMetadataFileList (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur.DependencyMetadataFileList (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-project-headers.hmap (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-own-target-headers.hmap (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-generated-files.hmap (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-target-headers.hmap (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-non-framework-target-headers.hmap (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibPath-normal-x86_64.txt (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibPath-normal-arm64.txt (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibInstallName-normal-x86_64.txt (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibInstallName-normal-arm64.txt (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    write-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /bin/mkdir -p /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app
+
+Ld /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -install_name @rpath/Murmur.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur_dependency_info.dat -o /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/__preview.dylib
+
+Ld /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios26.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -install_name @rpath/Murmur.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur_dependency_info.dat -o /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+MkDir /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/unthinned (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /bin/mkdir -p /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/thinned (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /bin/mkdir -p /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/murmur/murmur/ios/Murmur/Assets.xcassets (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/murmur/murmur/ios/Murmur/Assets.xcassets --compile /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 26.0 --platform iphonesimulator --bundle-identifier com.brandonngandu.murmur --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app /Users/runner/work/murmur/murmur/ios/Murmur/Assets.xcassets (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/murmur/murmur/ios/Murmur/Assets.xcassets --compile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 26.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/thinned/Assets.car
+
+
+CreateUniversalBinary /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/__preview.dylib normal arm64\ x86_64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/__preview.dylib /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/__preview.dylib -output /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/__preview.dylib
+
+SwiftDriver Murmur normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Murmur -Onone -enforce-exclusivity\=checked @/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.SwiftFileList -DDEBUG -continue-building-after-errors -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/murmur/murmur/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/murmur/murmur/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-generated-files.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-own-target-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-project-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-Swift.h -working-directory /Users/runner/work/murmur/murmur/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver Murmur normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Murmur -Onone -enforce-exclusivity\=checked @/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.SwiftFileList -DDEBUG -continue-building-after-errors -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/murmur/murmur/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/murmur/murmur/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-generated-files.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-own-target-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-project-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-Swift.h -working-directory /Users/runner/work/murmur/murmur/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stdarg-49RQHMPPK29XXD9TOB4XRMHY8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_float-9345MAZC26GCX46QLWYC22OMD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stddef-5BTNDK1ACNVR5OPH44IA9QUIO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_AvailabilityInternal-1TU8VTY6ML1G2A95YGICGQ7YC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ptrauth-73SF1NWU9LBLUMS22UMRZRM4K.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ptrcheck-7YLM1KJO677GEB1YPGD32UF4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stdbool-4XX3X2WH1DJKHZTW0U0BB4PFC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/DeveloperToolsSupport-3IXC3UUJ82LP50MN8DSLGHPWC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/SwiftShims-4PZDMWN3A3UG2ZLXYKFZS9S97.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-6QKEIKWSUZWBORQLN90DK1XUS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ptrauth-1UZT4JJ2DD7IU8S4BQMRMEAQ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stdbool-9EQM9ZZ48ED1GQNAYNBSMJ6U6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/DeveloperToolsSupport-BIQUTH16TR1SKIYD3NHO3Z4TN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-3UV7XSO9TLCBOTV4IVG7WCRNI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_float-20455R1X0SCHCS84BDUGBXLX7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_AvailabilityInternal-8V8N7ZUHLZMI14J88KRNQ5G3X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stddef-8OYA7CBF5IFWO1JQ9VNPIXBP1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_DarwinFoundation1-16DCN46TGGM97BJ991N4GS05Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stdarg-5SDS0WZOFTM1LF4HW8UBBGU1O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/SwiftShims-ALZS7B5EL1KFETAKKO5VGGQQ5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ptrcheck-EAE8Y8HR7N2OISEJP1UCTDDF0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_DarwinFoundation1-EHSLD1KI4ADS3L46EBXIZ3437.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_DarwinFoundation2-BYYSUX3WRKMW6YUHH08IDE2VX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_limits-43W4GJLLM26TFD1ZMOVLBFR2N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ExtensionFoundation-1278AS030P0KHLIEZTTWZQ6OD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_limits-CGUV0YQPIM92CV60D24S19SOQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_DarwinFoundation2-9WL3JLGNEO336LTNWHFZ0ES1J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ExtensionFoundation-2E3AKOGNAEY6YKNA670R9BA9H.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_tgmath-3Q0YIEKYC57LRG41DKXYKQ7V.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/sys_types-CFY74Y6YEKGNMGBKOFIRKDSR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stdint-D1DCFD4L7CRTQPC794JZQ5PTF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/sys_types-688XRCKRHKSGCKECD6TP4R2DY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stdint-3TFNIWL3AP7KM3JIK4I4SL1XQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_tgmath-4PXDFLE2DF5VISC9HBC3MEKRU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stdatomic-C0WWQLWQVBB0XPV2LD7M440IK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_DarwinFoundation3-5D3V2WTZBSHHARTA6OZDZZED2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_DarwinFoundation3-EN4MENUJEHD5TTAK1YAH66X5D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_stdatomic-8PH657MD6WH8VWGR1X3XSEWU1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_intrinsics-2FMMD4RAB70X1W5JPSSZNGSV5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_inttypes-4OC1PIN9M0L2CD8ESPZDS816T.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_intrinsics-38S7SHPG9V34FZC5FRMKNA2Z3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_Builtin_inttypes-8RRAYO4OTKA9DZOY0S9I91WNH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Darwin-BDIEYBK4VH29W8960NVHTGJ57.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Darwin-1LHT3QDZDDCOC9TEWJO8MWEAA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/simd-9DWNS3A1QHBE04JZT32ZTQ3YP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/MachO-14S2NVULSGQ0CWFU127Y0FABV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ObjectiveC-3QKNR7S5TSV9KZDMVBX62AO8R.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/simd-5CXIZ5FNL370LA5GITVOJEFQ2.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/os_object-99W88CJXIXYRW3GV3F8XOML61.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ObjectiveC-5MMXHKAQPDCCEN58R5QOR6FKE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/os_workgroup-1GMLN3I1PFBTR8I80PD13HTUQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/os_object-1Z6RQHF86HXAQUKZJ4GB3FPL7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Dispatch-JHIJRMPK8TMSV8A121B54DRM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/MachO-5UA7BCUE8E2JW5C3ZWHK27JFD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreFoundation-4A08STTB2YQ12KIIHQOZBDHHZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/dnssd-MJXOQAJ0LDQA5Z13TVX28LK9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Security-H28JLE68CYZQHG4R2V83RJK9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CFNetwork-CI44R42HV3DJDNSQ2BIFC9ZK9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreGraphics-AIAHRV87WZNYDHSRW0R6YV1XH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreAudioTypes-8PDXH67YKW1W6ABJVGGZQC3XK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Spatial-AZC5HDKRY8Y8XVH8REGBJNNLT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/os_workgroup-15QG8SDERBTNJODKKSEC2JQR6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreText-5RP5SA2TLU6HRPPOTSNCKFA4B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Dispatch-75BPPDA3TFS8KMLZY2GFIE5O2.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ImageIO-1TYZ4SGAUGI8JU16S8M2VQOY0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreAudio-ELVT979Q66MSACBBWTYJJBAYD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Spatial-7K0GY2H0YL5UHPTN6K37U52M4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/XPC-454F3T3RA61LEJ7NCJ4B7Z0UT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/dnssd-9IX0QOJ72XGPSKNHTTZH4SHCA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Foundation-CXTPRD5PTQ8R2M045SDZMPEB3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreFoundation-4ZK8HY7R2CZYF2NLJ09MTWATE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/XPC-7UANSOVZ3FZSX3MURW4P5HIOF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreAudioTypes-DNTFLW5F8HU0HARR0ZB8YC259.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Security-CNBU552G4V7ER1HMJQZ35BR7A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CFNetwork-BAZ624XT7WW1V5SVH6W0RLJM0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreAudio-1SXDVXOG7QMBZBAB1UH22MGB6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/os-5E65160XA648H99JQMSH1LNYO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreGraphics-9X2ARVQQL1LY4WZAZ6P3VTPAV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Foundation-EKQQ22EQD2SNOP1OFYEX07MB3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/os-BSF9HDTA6KVEWA53IL06J9BRF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/NaturalLanguage-3MEG8B0REIQMMOCK2WXSLE42G.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Network-CH54WR44GXZFT3YAY5CTU59JZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreTransferable-A3KO4P5LOGROF5SYZ4C1QLFGQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/ImageIO-73YPPMQ753LU8B554ENMMU7E9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreMIDI-6O2OKZV7YGC8RFA2YFC3P7FG9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/AVRouting-ADR13H5EP8BBIP1XM120FZ7T4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/OSLog-P5OIFAAMUJV1BQELXO58E8P6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/AudioToolbox-30Q2NCKWMWYZHFZLDSNB2ARN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Symbols-2OGPQVAFPTA7KOC1W3BDPFZLZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_LocationEssentials-ECI2C9082TKQLLSX8P05V7LCW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/UserNotifications-4CQJPB7ZC3H580SW4D7K3I6H1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreText-4HVM3ODTQZCD7GOVX8BEJOMZW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/IOSurface-98XEB1O1TTIPF2TDSJA96TUJY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreMIDI-98SV61TYUIBSI8BLIC1NK7S1E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/UIUtilities-8RPS4XQS7KEFTG303CSUOQ51H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/OSLog-7P9O3WDVYV6UY22DXNYZ9EXTW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Symbols-A038JPL2Q9ORRQI2P6MM2GG9T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/DataDetection-9W4VNCMVUYZP3R6Y4NBCXHIF9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Metal-CGF0QZG267R6YOMCQL14T4I8M.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/DataDetection-C4EO09ML7EJYN1W7NC3X8SR3R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/NaturalLanguage-420X5OSUQT0ZVK9DS4UBB1C9Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/BackgroundAssets-5ZBCR6DFX9U2VDTFNDRWHT3A7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Accessibility-CQIK3VBFM55QD10P5XVLV7PMR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/UIUtilities-DTJ6V87X0HWHL3K3INQ8NKQKN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/FileProvider-66O32N1XHU37I99XA9N25KAE0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreLocation-CF7V4ZFBRZJ4POVWA2R26JFP4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/BackgroundAssets-1ETK5TZPQQPMX3S811MT8EB60.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreTransferable-CJ97T09TYNS59SEDROUUT6HOP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Accessibility-34CU23OZQ1TVN7S9CZRHB8UUS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/UserNotifications-9K0O9Y0FEGJ5KUP4ZWGNB2YA9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-DC4HT22Z7MH4P4B740H68W5EG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/OpenGLES-DB4MQBPB4V5ILGFS7MQUZ9JH4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Network-2C4GNM62LUOEBJ5Y2KGNTYARB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/FileProvider-B16S2817LJYQA59AT38971AC0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/OpenGLES-40PF56NTYT4L9MWW5ENSCG40X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/AudioToolbox-63V4QMCN6BT5MDKWH6J387O53.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/IOSurface-2O19OK0BUAJ45PKYG64LVY88V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/AVRouting-CIMBF2Y5VS25SC12IVDPNOG2K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-6RO1TZVXCYV7OVL7A6AEN4DY4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Metal-4X3F0T09UN1EG9QKR2Y8GJCCH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreData-3PMS7UR9JUFRE14P2EL9MLTOU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreData-D2OEK0A93GAWTPS2UVCDFI2A2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/_LocationEssentials-BICHLSDTMIPFSCZJO5XTMJOYH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreVideo-EK56D2YHYB76J92CK6PEZEEQ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreLocation-5W3SUIBN6TWEZRLCAZ6D7PQKS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/QuartzCore-BDQ5UJSIGXJ45TRW3UB005PEN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreImage-5VND31ESLVGFB9R48UMVFTGH2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreVideo-8YFQVDUVKRHE348SBABXPXDXP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Accelerate-2T1T26SFI51GM2KVIBPE7S7VD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/SwiftUICore-4G4HG3JJ33T2ECCSU1UME3IR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/QuartzCore-2JRZVBVLCFHBA51O50C1R3PHQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Accelerate-2RJ99RUHWUP5837FBG31MVO8Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreImage-4TY2WEWQ5ONP5FUBOA6P7O7MZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/UIKit-B4SL13KN17O602A2N6FBKYHRT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/SwiftUICore-83AXHOODESQUU4AGO1ZPBIB2E.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreMedia-CKHCY3FMU6E92UDBYZGNFBIHO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreML-10JC5J0KTGY9WE23N8EYVYCWV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/MediaToolbox-28BNPYKTOAWLF2N0ZP2D7ZQYJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreMedia-5WK8EBKC2UMFX0NO4TILL0V40.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/AVFAudio-8HOHDAJZK742048Y2X73N71UV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Vision-ECQBATBNS7LPEWYS8LF1VJ1BN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/AVFoundation-D3SUQZWRHG22WIH6WEA6BX0E8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/MediaToolbox-26VHMXQGCUJT2FE0UQ4ES5EQR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/UIKit-D45TD4WK70XA9G61S678I1JQS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/CoreML-CDNWXCP6NUJQE5TIO1CKNR82J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/AVFAudio-85ECKD5L0MXFVRX39NMK5KH28.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/LinkPresentation-7WKUYUR5HP52SEGS90XNCFQF5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Vision-3W8L1EI95JOXTVTS6LN5QY05K.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/SwiftUI-2RZ3J7OY9WHZ6XHJEA751ENOS.pcm
+
+LinkAssetCatalog /Users/runner/work/murmur/murmur/ios/Murmur/Assets.xcassets (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app --plist-output /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/AppIcon60x60@2x.png (in target 'Murmur' from project 'Murmur')
+note: Emplaced /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Assets.car (in target 'Murmur' from project 'Murmur')
+note: Emplaced /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/AppIcon76x76@2x~ipad.png (in target 'Murmur' from project 'Murmur')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/AVFoundation-6WKVQD6KVRTENUJ7BPWHCQ605.pcm
+
+ProcessInfoPlistFile /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Info.plist /Users/runner/work/murmur/murmur/ios/Murmur/Info.plist (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-infoPlistUtility /Users/runner/work/murmur/murmur/ios/Murmur/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/assetcatalog_generated_info.plist -o /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Photos-4JO8HWMM66L4VYSZ14LW68XKO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Speech-BPQO0GD5N6YTASXIBW5U5116Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/PhotosUI-E63V0EEXZ8S3YQTAM7EP6FW4S.pcm
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ Murmur (in target 'Murmur' from project 'Murmur')
+EmitSwiftModule normal x86_64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ IntroView.swift,\ MindView.swift,\ Models.swift,\ MurmurApp.swift,\ Onboarding.swift /Users/runner/work/murmur/murmur/ios/Murmur/App/IntroView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/MindView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Model/Models.swift /Users/runner/work/murmur/murmur/ios/Murmur/App/MurmurApp.swift /Users/runner/work/murmur/murmur/ios/Murmur/App/Onboarding.swift (in target 'Murmur' from project 'Murmur')
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/App/IntroView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/MindView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Model/Models.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/App/MurmurApp.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/App/Onboarding.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ Organizer.swift,\ Recorder.swift,\ SearchQuery.swift,\ SerendipityView.swift,\ SettingsView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Model/Organizer.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/Recorder.swift /Users/runner/work/murmur/murmur/ios/Murmur/Model/SearchQuery.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/SerendipityView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/SettingsView.swift (in target 'Murmur' from project 'Murmur')
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Model/Organizer.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/Recorder.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+/Users/runner/work/murmur/murmur/ios/Murmur/Views/Recorder.swift:68:99: warning: 'allowBluetooth' was deprecated in iOS 8.0: renamed to 'AVAudioSession.CategoryOptions.allowBluetoothHFP'
+            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth])
+                                                                                                  ^
+/Users/runner/work/murmur/murmur/ios/Murmur/Views/Recorder.swift:68:99: note: use 'AVAudioSession.CategoryOptions.allowBluetoothHFP' instead
+            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth])
+                                                                                                  ^~~~~~~~~~~~~~
+                                                                                                  AVAudioSession.CategoryOptions.allowBluetoothHFP
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Model/SearchQuery.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/SerendipityView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/SettingsView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Photos-APBUOXG80BZCQH2QCFXIT468.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/LinkPresentation-3GQWE655ILANK1N729TS9OLCJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/SwiftUI-ESE9SU6O88YB8I4S4L1G1JUW6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/PhotosUI-CWWUQMIGS43VZ89W4530U6XEO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Speech-B15T07OI6EJ069USJBJCZ4ZU6.pcm
+
+SwiftCompile normal x86_64 Compiling\ SpacesView.swift,\ Surfaces.swift,\ Theme.swift,\ Waveform.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/SpacesView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Design/Surfaces.swift /Users/runner/work/murmur/murmur/ios/Murmur/Design/Theme.swift /Users/runner/work/murmur/murmur/ios/Murmur/Design/Waveform.swift /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Murmur' from project 'Murmur')
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/SpacesView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Design/Surfaces.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Design/Theme.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Design/Waveform.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Murmur (in target 'Murmur' from project 'Murmur')
+
+EmitSwiftModule normal arm64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for Murmur (in target 'Murmur' from project 'Murmur')
+
+SwiftDriver\ Compilation\ Requirements Murmur normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Murmur -Onone -enforce-exclusivity\=checked @/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.SwiftFileList -DDEBUG -continue-building-after-errors -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/murmur/murmur/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/murmur/murmur/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-generated-files.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-own-target-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-project-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-Swift.h -working-directory /Users/runner/work/murmur/murmur/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Murmur (in target 'Murmur' from project 'Murmur')
+
+SwiftDriver\ Compilation\ Requirements Murmur normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Murmur -Onone -enforce-exclusivity\=checked @/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.SwiftFileList -DDEBUG -continue-building-after-errors -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/murmur/murmur/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/murmur/murmur/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-generated-files.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-own-target-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-project-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-Swift.h -working-directory /Users/runner/work/murmur/murmur/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ AddView.swift,\ CaptureMenu.swift,\ Cards.swift,\ DemoData.swift,\ DetailView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/AddView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/CaptureMenu.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/Cards.swift /Users/runner/work/murmur/murmur/ios/Murmur/App/DemoData.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/DetailView.swift (in target 'Murmur' from project 'Murmur')
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/AddView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/CaptureMenu.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/Cards.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/App/DemoData.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/DetailView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/Murmur-Swift.h /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-Swift.h /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-Swift.h (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-Swift.h -arch x86_64 /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-Swift.h -o /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/Murmur-Swift.h
+
+SwiftDriverJobDiscovery normal x86_64 Compiling SpacesView.swift, Surfaces.swift, Theme.swift, Waveform.swift, GeneratedAssetSymbols.swift (in target 'Murmur' from project 'Murmur')
+
+Copy /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftmodule (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftmodule /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftdoc (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftdoc /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.abi.json (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.abi.json /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftmodule (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftmodule /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftdoc (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftdoc /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.abi.json (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.abi.json /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftsourceinfo (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftsourceinfo /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftsourceinfo (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftsourceinfo /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ Organizer.swift,\ Recorder.swift,\ SearchQuery.swift,\ SerendipityView.swift,\ SettingsView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Model/Organizer.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/Recorder.swift /Users/runner/work/murmur/murmur/ios/Murmur/Model/SearchQuery.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/SerendipityView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/SettingsView.swift (in target 'Murmur' from project 'Murmur')
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Model/Organizer.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/Recorder.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+/Users/runner/work/murmur/murmur/ios/Murmur/Views/Recorder.swift:68:99: warning: 'allowBluetooth' was deprecated in iOS 8.0: renamed to 'AVAudioSession.CategoryOptions.allowBluetoothHFP'
+            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth])
+                                                                                                  ^
+/Users/runner/work/murmur/murmur/ios/Murmur/Views/Recorder.swift:68:99: note: use 'AVAudioSession.CategoryOptions.allowBluetoothHFP' instead
+            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth])
+                                                                                                  ^~~~~~~~~~~~~~
+                                                                                                  AVAudioSession.CategoryOptions.allowBluetoothHFP
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Model/SearchQuery.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/SerendipityView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/SettingsView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling IntroView.swift, MindView.swift, Models.swift, MurmurApp.swift, Onboarding.swift (in target 'Murmur' from project 'Murmur')
+
+SwiftCompile normal x86_64 Compiling\ AddView.swift,\ CaptureMenu.swift,\ Cards.swift,\ DemoData.swift,\ DetailView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/AddView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/CaptureMenu.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/Cards.swift /Users/runner/work/murmur/murmur/ios/Murmur/App/DemoData.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/DetailView.swift (in target 'Murmur' from project 'Murmur')
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/AddView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/CaptureMenu.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/Cards.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/App/DemoData.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/DetailView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 Compiling\ SpacesView.swift,\ Surfaces.swift,\ Theme.swift,\ Waveform.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/SpacesView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Design/Surfaces.swift /Users/runner/work/murmur/murmur/ios/Murmur/Design/Theme.swift /Users/runner/work/murmur/murmur/ios/Murmur/Design/Waveform.swift /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Murmur' from project 'Murmur')
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/SpacesView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Design/Surfaces.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Design/Theme.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Design/Waveform.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Organizer.swift, Recorder.swift, SearchQuery.swift, SerendipityView.swift, SettingsView.swift (in target 'Murmur' from project 'Murmur')
+
+SwiftCompile normal arm64 Compiling\ IntroView.swift,\ MindView.swift,\ Models.swift,\ MurmurApp.swift,\ Onboarding.swift /Users/runner/work/murmur/murmur/ios/Murmur/App/IntroView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Views/MindView.swift /Users/runner/work/murmur/murmur/ios/Murmur/Model/Models.swift /Users/runner/work/murmur/murmur/ios/Murmur/App/MurmurApp.swift /Users/runner/work/murmur/murmur/ios/Murmur/App/Onboarding.swift (in target 'Murmur' from project 'Murmur')
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/App/IntroView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Views/MindView.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/Model/Models.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/App/MurmurApp.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/murmur/murmur/ios/Murmur/App/Onboarding.swift (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddView.swift, CaptureMenu.swift, Cards.swift, DemoData.swift, DetailView.swift (in target 'Murmur' from project 'Murmur')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Organizer.swift, Recorder.swift, SearchQuery.swift, SerendipityView.swift, SettingsView.swift (in target 'Murmur' from project 'Murmur')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SpacesView.swift, Surfaces.swift, Theme.swift, Waveform.swift, GeneratedAssetSymbols.swift (in target 'Murmur' from project 'Murmur')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling AddView.swift, CaptureMenu.swift, Cards.swift, DemoData.swift, DetailView.swift (in target 'Murmur' from project 'Murmur')
+
+SwiftDriver\ Compilation Murmur normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Murmur -Onone -enforce-exclusivity\=checked @/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.SwiftFileList -DDEBUG -continue-building-after-errors -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/murmur/murmur/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/murmur/murmur/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-generated-files.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-own-target-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-project-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-Swift.h -working-directory /Users/runner/work/murmur/murmur/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/Murmur.debug.dylib normal x86_64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios26.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.LinkFileList -install_name @rpath/Murmur.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.swiftmodule @/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/Murmur.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-ExecutorLinkFileList-normal-x86_64.txt (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    construct-stub-executor-link-file-list /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/Murmur.debug.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'Murmur' from project 'Murmur')
+
+Ld /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/Murmur normal x86_64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios26.0-simulator -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/Murmur.debug.dylib -o /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/Murmur
+
+SwiftDriverJobDiscovery normal arm64 Compiling IntroView.swift, MindView.swift, Models.swift, MurmurApp.swift, Onboarding.swift (in target 'Murmur' from project 'Murmur')
+
+SwiftDriver\ Compilation Murmur normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Murmur -Onone -enforce-exclusivity\=checked @/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.SwiftFileList -DDEBUG -continue-building-after-errors -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/murmur/murmur/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/murmur/murmur/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/murmur/murmur/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-generated-files.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-own-target-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-project-headers.hmap -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-Swift.h -working-directory /Users/runner/work/murmur/murmur/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/Murmur.debug.dylib normal arm64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.LinkFileList -install_name @rpath/Murmur.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.swiftmodule @/Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/Murmur.debug.dylib
+
+CreateUniversalBinary /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Murmur.debug.dylib normal arm64\ x86_64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/Murmur.debug.dylib /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/Murmur.debug.dylib -output /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Murmur.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-ExecutorLinkFileList-normal-arm64.txt (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    construct-stub-executor-link-file-list /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/Murmur.debug.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Murmur' from project 'Murmur')
+
+Ld /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/Murmur normal arm64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/Murmur.debug.dylib -o /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/Murmur
+
+CreateUniversalBinary /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Murmur normal arm64\ x86_64 (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Binary/Murmur /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Binary/Murmur -output /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Murmur
+
+CopySwiftLibs /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Murmur.debug.dylib --scan-folder /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Frameworks --scan-folder /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/PlugIns --scan-folder /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/SystemExtensions --scan-folder /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Murmur --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 26.0 --bundle-identifier com.brandonngandu.murmur --output /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app --target-triple arm64-apple-ios26.0-simulator --target-triple x86_64-apple-ios26.0-simulator --binary-file /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Murmur --dependency-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur_dependency_info.dat --dependency-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur_dependency_info.dat --stringsdata-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.SwiftFileList --source-file-list /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.SwiftFileList --metadata-file-list /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/arm64/Murmur.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Objects-normal/x86_64/Murmur.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-08 21:03:24.902 appintentsmetadataprocessor[5368:18494] Starting appintentsmetadataprocessor export
+2026-12-08 21:03:24.914 appintentsmetadataprocessor[5368:18494] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Info.plist --temp-dir-path /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/ssu --bundle-id com.brandonngandu.murmur --product-path /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app --extracted-metadata-path /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app/Metadata.appintents --metadata-file-list /Users/runner/work/murmur/murmur/ios/build/Build/Intermediates.noindex/Murmur.build/Debug-iphonesimulator/Murmur.build/Murmur.DependencyMetadataFileList --archive-ssu-assets
+2026-12-08 21:03:24.993 appintentsnltrainingprocessor[5369:18497] Parsing options for appintentsnltrainingprocessor
+2026-12-08 21:03:24.995 appintentsnltrainingprocessor[5369:18497] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app
+
+Validate /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    builtin-validationUtility /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app (in target 'Murmur' from project 'Murmur')
+    cd /Users/runner/work/murmur/murmur/ios
+    /usr/bin/touch -c /Users/runner/work/murmur/murmur/ios/build/Build/Products/Debug-iphonesimulator/Murmur.app
+
+** BUILD SUCCEEDED **
+
